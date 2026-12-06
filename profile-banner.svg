@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="316" viewBox="0 0 960 316" role="img" aria-labelledby="title desc">
+  <title id="title">Trần Đăng Khoa</title>
+  <desc id="desc">Embedded systems and automation engineering portfolio.</desc>
+  <defs>
+    <linearGradient id="base" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#0d1526"/><stop offset="1" stop-color="#112838"/>
+    </linearGradient>
+    <linearGradient id="trace" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#54e7d0"/><stop offset="1" stop-color="#54a9ff"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0H24" fill="none" stroke="#91d8e5" stroke-opacity=".09"/>
+    </pattern>
+    <clipPath id="frame"><rect width="960" height="316" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="960" height="316" fill="url(#base)"/>
+    <rect x="583" width="377" height="316" fill="url(#grid)"/>
+    <path d="M0 0H960" stroke="url(#trace)" stroke-width="6"/>
+    <path d="M0 278H960" stroke="#28455a"/>
+    <path d="M620 61h54l31 32h23m-110 28h58l23 22h29m-96 82h46l32-33h18m93-83h31l25-25h39m-94 69h54l27-24h29m-109 54h28l32 39h45" fill="none" stroke="url(#trace)" stroke-width="2" opacity=".66"/>
+    <g fill="#112838" stroke="#62d9d5" stroke-width="2">
+      <circle cx="620" cy="61" r="4"/><circle cx="618" cy="121" r="4"/><circle cx="632" cy="225" r="4"/>
+      <circle cx="916" cy="84" r="4"/><circle cx="932" cy="129" r="4"/><circle cx="928" cy="222" r="4"/>
+    </g>
+    <g transform="translate(728 89)">
+      <rect width="94" height="112" rx="12" fill="#162d42" stroke="#65e1d7" stroke-width="2"/>
+      <rect x="12" y="13" width="70" height="86" rx="8" fill="#0d1729" stroke="#3b6b82"/>
+      <path d="M23 61h11l8-17 10 27 9-15h12" fill="none" stroke="url(#trace)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="25" cy="25" r="3" fill="#64e8cc"/>
+    </g>
+    <circle cx="58" cy="56" r="4" fill="#65e8d0"/>
+    <text x="72" y="61" fill="#8cebdc" font-size="15" font-family="monospace" letter-spacing="2.7">ENGINEERING PORTFOLIO</text>
+    <text x="54" y="137" fill="#f2f8ff" font-size="65" font-weight="750" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif">Trần Đăng Khoa</text>
+    <text x="57" y="188" fill="#ccdef2" font-size="28" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif">Embedded systems &amp; automation</text>
+    <text x="58" y="230" fill="#9eb5cb" font-size="16" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif">Electrical Engineering &amp; Automation · UNETI, Vietnam</text>
+    <text x="58" y="301" fill="#b7c9dd" font-size="13" font-family="monospace" letter-spacing="1.7">PCB DESIGN  /  FIRMWARE  /  MOTOR CONTROL</text>
+  </g>
+</svg>
