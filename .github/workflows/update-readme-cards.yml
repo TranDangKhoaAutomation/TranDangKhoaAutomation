@@ -60,6 +60,15 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
+      - name: Generate AGRISORT-AI card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=${{ github.repository_owner }}&repo=Agrisort-AI&theme=transparent&description_lines_count=3
+          path: profile/pin-agrisort-ai.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
       - name: Generate Motor Control Deck card
         uses: stats-organization/github-readme-stats-action@v2
         with:
