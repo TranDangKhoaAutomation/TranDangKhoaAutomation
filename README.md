@@ -20,6 +20,16 @@ I study Electrical Engineering & Automation at **UNETI** in Vietnam. I build thi
 - **[Robot DHTD18A2HN](https://github.com/TranDangKhoaAutomation/Robot_DHTD18A2HN_2025)** · An ESP32 robot with Bluetooth controls and a servo arm, built for a student robotics event.
 - **[Codex Plugin Bridge](https://github.com/TranDangKhoaAutomation/Codex-Plugin-Bridge)** · A Windows bridge that gives AI assistants scoped access to local engineering tools.
 
+<p>
+  <a href="https://github.com/TranDangKhoaAutomation/Agrisort-AI"><img width="355" src="./profile/pin-agrisort-ai.svg" alt="AGRISORT-AI repository statistics" /></a>
+  <a href="https://github.com/TranDangKhoaAutomation/Motor-Control-Deck"><img width="355" src="./profile/pin-motor-control-deck.svg" alt="Motor Control Deck repository statistics" /></a>
+</p>
+
+<p>
+  <a href="https://github.com/TranDangKhoaAutomation/Robot_DHTD18A2HN_2025"><img width="355" src="./profile/pin-robot-dhtd18a2hn-2025.svg" alt="Robot DHTD18A2HN repository statistics" /></a>
+  <a href="https://github.com/TranDangKhoaAutomation/Codex-Plugin-Bridge"><img width="355" src="./profile/pin-codex-plugin-bridge.svg" alt="Codex Plugin Bridge repository statistics" /></a>
+</p>
+
 ## Tools I reach for
 
 `STM32` · `ESP32` · `C/C++` · `FreeRTOS` · `Python` · `Altium` · `KiCad`
