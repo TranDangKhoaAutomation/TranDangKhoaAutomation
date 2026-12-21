@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="356" height="184"
+     viewBox="0 0 356 184" role="img" aria-labelledby="title"
+     font-family="Arial, sans-serif">
+  <title id="title">C 34.23%, Python 26.33%, JavaScript 21.59%, CSS 6.50%, HTML 4.02%, PHP 3.88%, QML 1.82%, SIP 1.63%</title>
+  <rect x=".5" y=".5" width="355" height="183" rx="12" fill="#0e2130" stroke="#294452"/>
+  <text x="20" y="29" fill="#65e4c4" font-size="17" font-weight="700" text-anchor="start">Languages by code size</text>
+  <rect x="20.00" y="44" width="108.17" height="10" fill="#65e4c4"/>
+  <circle cx="24" cy="77" r="4" fill="#65e4c4"/>
+  <text x="35" y="81" fill="#f2f8ff" font-size="13" font-weight="400" text-anchor="start">C</text>
+  <text x="168" y="81" fill="#bbd1df" font-size="12" font-weight="400" text-anchor="end">34.23%</text>
+  <rect x="128.17" y="44" width="83.20" height="10" fill="#78baff"/>
+  <circle cx="192" cy="77" r="4" fill="#78baff"/>
+  <text x="203" y="81" fill="#f2f8ff" font-size="13" font-weight="400" text-anchor="start">Python</text>
+  <text x="336" y="81" fill="#bbd1df" font-size="12" font-weight="400" text-anchor="end">26.33%</text>
+  <rect x="211.37" y="44" width="68.22" height="10" fill="#f4c47c"/>
+  <circle cx="24" cy="104" r="4" fill="#f4c47c"/>
+  <text x="35" y="108" fill="#f2f8ff" font-size="13" font-weight="400" text-anchor="start">JavaScript</text>
+  <text x="168" y="108" fill="#bbd1df" font-size="12" font-weight="400" text-anchor="end">21.59%</text>
+  <rect x="279.59" y="44" width="20.54" height="10" fill="#c4a4fd"/>
+  <circle cx="192" cy="104" r="4" fill="#c4a4fd"/>
+  <text x="203" y="108" fill="#f2f8ff" font-size="13" font-weight="400" text-anchor="start">CSS</text>
+  <text x="336" y="108" fill="#bbd1df" font-size="12" font-weight="400" text-anchor="end">6.50%</text>
+  <rect x="300.13" y="44" width="12.70" height="10" fill="#fe9283"/>
+  <circle cx="24" cy="131" r="4" fill="#fe9283"/>
+  <text x="35" y="135" fill="#f2f8ff" font-size="13" font-weight="400" text-anchor="start">HTML</text>
+  <text x="168" y="135" fill="#bbd1df" font-size="12" font-weight="400" text-anchor="end">4.02%</text>
+  <rect x="312.84" y="44" width="12.26" height="10" fill="#74daef"/>
+  <circle cx="192" cy="131" r="4" fill="#74daef"/>
+  <text x="203" y="135" fill="#f2f8ff" font-size="13" font-weight="400" text-anchor="start">PHP</text>
+  <text x="336" y="135" fill="#bbd1df" font-size="12" font-weight="400" text-anchor="end">3.88%</text>
+  <rect x="325.10" y="44" width="5.75" height="10" fill="#f796c5"/>
+  <circle cx="24" cy="158" r="4" fill="#f796c5"/>
+  <text x="35" y="162" fill="#f2f8ff" font-size="13" font-weight="400" text-anchor="start">QML</text>
+  <text x="168" y="162" fill="#bbd1df" font-size="12" font-weight="400" text-anchor="end">1.82%</text>
+  <rect x="330.85" y="44" width="5.15" height="10" fill="#a3cc78"/>
+  <circle cx="192" cy="158" r="4" fill="#a3cc78"/>
+  <text x="203" y="162" fill="#f2f8ff" font-size="13" font-weight="400" text-anchor="start">SIP</text>
+  <text x="336" y="162" fill="#bbd1df" font-size="12" font-weight="400" text-anchor="end">1.63%</text>
+</svg>

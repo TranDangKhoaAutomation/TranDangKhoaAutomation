@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="226" viewBox="0 0 1000 226" role="img" aria-labelledby="title desc">
+  <title id="title">Trần Đăng Khoa · Embedded systems and automation</title>
+  <desc id="desc">A circuit board with a TDK microcontroller, copper pads and turquoise signal traces.</desc>
+  <defs>
+    <linearGradient id="board" x2="1" y2=".25">
+      <stop stop-color="#0a1825"/><stop offset=".6" stop-color="#0c2230"/><stop offset="1" stop-color="#0a383e"/>
+    </linearGradient>
+    <linearGradient id="case" x2=".7" y2="1">
+      <stop stop-color="#244050"/><stop offset="1" stop-color="#091823"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="3" r="1.1" fill="#72d1c2" opacity=".19"/>
+    </pattern>
+    <clipPath id="edge"><rect width="1000" height="226" rx="18"/></clipPath>
+    <g id="via" stroke="#e8b96e" stroke-width="2.6" fill="#0a2430"><circle r="4.5"/></g>
+    <g id="bus">
+      <path d="M56 -42h30l34 -34h59l32 -32h72 M56 -30h41l31 -31h89 M56 -18h54l26 -26h38l31 31h86 M56 -6h65l17 -17h18 M56 6h95l22 22h104 M56 18h74l46 46h36 M56 30h56l52 52h74 M56 42h37l83 83" fill="none" stroke="#318885" stroke-width="2"/>
+      <path d="M56 -18h54l26 -26h38l31 31h86 M56 30h56l52 52h74" fill="none" stroke="#5de0c0" stroke-width="2.5"/>
+      <use xlink:href="#via" x="217" y="-61"/><use xlink:href="#via" x="156" y="-23"/><use xlink:href="#via" x="212" y="64"/>
+    </g>
+    <clipPath id="left"><rect x="0" y="-113" width="226" height="226"/></clipPath>
+    <path id="pins" stroke="#edc587" stroke-width="6" d="M52 -42h16 M52 -30h16 M52 -18h16 M52 -6h16 M52 6h16 M52 18h16 M52 30h16 M52 42h16"/>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="1000" height="226" fill="url(#board)"/>
+    <rect width="1000" height="226" fill="url(#grid)"/>
+    <g transform="translate(782 113)">
+      <use xlink:href="#bus"/><use xlink:href="#bus" transform="rotate(180)" clip-path="url(#left)"/>
+      <use xlink:href="#bus" transform="rotate(90)"/><use xlink:href="#bus" transform="rotate(270)"/>
+      <use xlink:href="#pins"/><use xlink:href="#pins" transform="rotate(90)"/>
+      <use xlink:href="#pins" transform="rotate(180)"/><use xlink:href="#pins" transform="rotate(270)"/>
+      <rect x="-55" y="-55" width="110" height="110" rx="9" fill="#071520" stroke="#6f959e" stroke-width="2"/>
+      <rect x="-49" y="-49" width="98" height="98" rx="6" fill="url(#case)"/>
+      <circle cx="-37" cy="-37" r="4" fill="#ffe0a5"/>
+      <text text-anchor="middle" y="6" font-family="monospace" font-size="32" font-weight="bold" fill="#d7f5f2">TDK</text>
+      <path d="M-25 23h12v-9h10v9h12v-9h10v9h8" fill="none" stroke="#5de0c0" stroke-width="2"/>
+    </g>
+    <g transform="translate(43 0)">
+      <path d="M0 47h11V34h13v13h13V34h13v13h11" stroke="#62e5c5" stroke-width="3" fill="none"/>
+      <text x="76" y="47" font-family="monospace" font-size="19" letter-spacing="2" font-weight="bold" fill="#73e8cd">UNETI  /  VIETNAM</text>
+      <text y="128" font-family="Arial, sans-serif" font-size="61" font-weight="bold" letter-spacing="-1.6" fill="#f5fafd">Trần Đăng Khoa</text>
+      <text y="179" font-family="Arial, sans-serif" font-size="27" fill="#c1dce4">Embedded systems &amp; automation</text>
+    </g>
+  </g>
+</svg>

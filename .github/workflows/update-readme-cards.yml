@@ -141,6 +141,9 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
+      - name: Render profile cards
+        run: python3 render_profile.py
+
       - name: Commit generated cards
         shell: bash
         run: |

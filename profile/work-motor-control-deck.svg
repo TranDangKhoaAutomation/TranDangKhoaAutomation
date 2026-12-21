@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="356" height="128"
+     viewBox="0 0 356 128" role="img" aria-labelledby="title"
+     font-family="Arial, sans-serif">
+  <title id="title">Motor Control Deck — Test up to four motors from a PC over USB CDC or UART.</title>
+  <rect x=".5" y=".5" width="355" height="127" rx="12" fill="#0e2130" stroke="#294452"/>
+  <text x="19" y="31" fill="#f2f8ff" font-size="17" font-weight="700" text-anchor="start">Motor Control Deck</text>
+  <text x="19" y="59" fill="#bbd1df" font-size="14" font-weight="400" text-anchor="start">Test up to four motors from a PC over</text>
+  <text x="19" y="79" fill="#bbd1df" font-size="14" font-weight="400" text-anchor="start">USB CDC or UART.</text>
+  <text x="19" y="110" fill="#65e4c4" font-size="13" font-weight="700" text-anchor="start">STM32  /  Python</text>
+  <text x="336" y="30" fill="#f4c47c" font-size="14" font-weight="400" text-anchor="end">★ 1</text>
+</svg>
