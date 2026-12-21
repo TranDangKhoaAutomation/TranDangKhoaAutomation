@@ -100,7 +100,32 @@ def validate(svg, field, expected):
     nodes = root.findall(f'.//*[@data-testid="{field}"]')
     if len(nodes) != expected:
         raise ValueError(f"Missing {field} values")
-    return svg.strip() + "\n"
+    return "\n".join(line.rstrip() for line in svg.strip().splitlines()) + "\n"
+
+
+def align_languages(svg):
+    """Balance two legend columns across the 390px bar inside the 440px card."""
+    namespace = "http://www.w3.org/2000/svg"
+    ET.register_namespace("", namespace)
+    root = ET.fromstring(svg)
+    legend = root.find('.//*[@data-testid="lang-items"]')
+    columns = legend.findall("./{*}g/{*}g")
+    if len(columns) != 2:
+        raise ValueError("Unexpected language legend")
+    labels = []
+    for offset, column in zip((0, 210), columns):
+        column.set("transform", f"translate({offset}, 0)")
+        for node in column.findall('.//*[@data-testid="lang-name"]'):
+            name, pct = node.text.strip().rsplit(" ", 1)
+            labels.append(f"{name} {pct}")
+            node.text = name if len(name) <= 13 else name[:12] + "…"
+            part = ET.SubElement(node, f"{{{namespace}}}tspan",
+                                 {"x": "180", "text-anchor": "end", "fill": MUTED})
+            part.text = pct
+    root.find("{*}title").text = "Languages by code size"
+    root.find("{*}desc").text = ", ".join(labels)
+    ET.indent(root)
+    return ET.tostring(root, encoding="unicode") + "\n"
 
 
 def text(x, y, value, size=14, color=WHITE, weight=400, anchor="start"):
@@ -148,6 +173,7 @@ def render(metrics, stars):
     response = request(RENDERER, metrics)
     activity = validate(response["activity"], "commits", 1)
     languages = validate(response["languages"], "lang-name", len(metrics["languages"]))
+    languages = align_languages(languages)
     for key in ("stars", "commits", "prs", "issues"):
         node = ET.fromstring(activity).find(f'.//*[@data-testid="{key}"]')
         if node is None or int(node.text.replace(",", "")) != metrics[key]:
