@@ -1,20 +1,106 @@
-"""Render the profile from the SVGs produced by github-readme-stats-action."""
+"""Collect public GitHub data and render cards using my github-readme-stats deployment."""
 from html import escape
+import json
+import os
 from pathlib import Path
+import re
+import urllib.request
 from xml.etree import ElementTree as ET
 
 PROFILE = Path(__file__).resolve().parent / "profile"
+RENDERER = "https://github-readme-stats-ten-liard-57.vercel.app/api/profile"
+OWNER = "TranDangKhoaAutomation"
 MINT = "#65e4c4"
 GOLD = "#f4c47c"
 WHITE = "#f2f8ff"
 MUTED = "#bbd1df"
-PALETTE = (MINT, "#78baff", GOLD, "#c4a4fd", "#fe9283", "#74daef", "#f796c5", "#a3cc78")
+
+QUERY = """
+query Profile($owner: String!, $cursor: String) {
+  user(login: $owner) {
+    followers { totalCount }
+    pullRequests { totalCount }
+    issues { totalCount }
+    contributionsCollection { totalPullRequestReviewContributions }
+    repositories(first: 100, after: $cursor, ownerAffiliations: OWNER, privacy: PUBLIC) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        name isFork stargazerCount
+        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+          edges { size node { name } }
+        }
+      }
+    }
+  }
+}
+"""
 
 
-def values(card, key):
-    svg = ET.parse(PROFILE / f"{card}.svg")
-    return ["".join(node.itertext()).strip()
-            for node in svg.findall(f'.//*[@data-testid="{key}"]')]
+def request(url, body=None, *, github=False):
+    headers = {"Accept": "application/json", "User-Agent": "Khoa-Profile"}
+    if github:
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+        body = json.dumps(body).encode()
+    req = urllib.request.Request(url, data=body, headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as response:
+        return json.load(response)
+
+
+def collect():
+    stars, sizes = {}, {}
+    cursor = None
+    while True:
+        result = request("https://api.github.com/graphql", {
+            "query": QUERY, "variables": {"owner": OWNER, "cursor": cursor}
+        }, github=True)
+        if result.get("errors"):
+            raise ValueError([err["message"] for err in result["errors"]])
+        user = result["data"]["user"]
+        repos = user["repositories"]
+        for repo in repos["nodes"]:
+            stars[repo["name"].lower()] = repo["stargazerCount"]
+            if not repo["isFork"]:
+                for edge in repo["languages"]["edges"]:
+                    name = edge["node"]["name"]
+                    sizes[name] = sizes.get(name, 0) + edge["size"]
+        if not repos["pageInfo"]["hasNextPage"]:
+            break
+        cursor = repos["pageInfo"]["endCursor"]
+
+    commits = request(f"https://api.github.com/search/commits?q=author:{OWNER}&per_page=1",
+                      github=True)
+    if commits.get("incomplete_results") or not commits["total_count"]:
+        raise ValueError("Incomplete commit search")
+    top = sorted(sizes.items(), key=lambda row: (-row[1], row[0]))[:8]
+    return {
+        "commits": commits["total_count"],
+        "stars": sum(stars.values()),
+        "prs": user["pullRequests"]["totalCount"],
+        "issues": user["issues"]["totalCount"],
+        "reviews": user["contributionsCollection"]["totalPullRequestReviewContributions"],
+        "followers": user["followers"]["totalCount"],
+        "languages": [{"name": name, "size": size} for name, size in top],
+    }, stars
+
+
+def validate(svg, field, expected):
+    root = ET.fromstring(svg)
+    if root.get("viewBox") != "0 0 440 190" or root.tag != "{http://www.w3.org/2000/svg}svg":
+        raise ValueError("Unexpected card size or format")
+    allowed = {"svg", "g", "path", "title", "desc", "style", "rect", "text", "circle", "mask"}
+    for node in root.iter():
+        if node.tag.split("}")[-1] not in allowed or any(
+            attr.lower().startswith("on") or "href" in attr.lower() for attr in node.attrib
+        ):
+            raise ValueError("Unexpected SVG element or attribute")
+    if re.search(r"@import|url\(\s*[^#]|<!DOCTYPE|<\?", svg, re.I):
+        raise ValueError("External SVG resource")
+    nodes = root.findall(f'.//*[@data-testid="{field}"]')
+    if len(nodes) != expected:
+        raise ValueError(f"Missing {field} values")
+    return svg.strip() + "\n"
 
 
 def text(x, y, value, size=14, color=WHITE, weight=400, anchor="start"):
@@ -24,7 +110,7 @@ def text(x, y, value, size=14, color=WHITE, weight=400, anchor="start"):
 
 def card(name, title, height, body):
     body = body.replace("><", ">\n  <")
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="356" height="{height}"
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="420" height="{round(height * 420 / 356)}"
      viewBox="0 0 356 {height}" role="img" aria-labelledby="title"
      font-family="Arial, sans-serif">
   <title id="title">{escape(title)}</title>
@@ -35,45 +121,6 @@ def card(name, title, height, body):
     ET.fromstring(svg)
     with (PROFILE / f"{name}.svg").open("w", encoding="utf-8", newline="\n") as out:
         out.write(svg)
-
-
-def activity():
-    body = text(20, 29, "GitHub activity", 17, MINT, 700)
-    body += '<path d="M20 43H336 M178 55V168 M20 110H336" stroke="#2a4351"/>'
-    metrics = [("commits", "Commits"), ("stars", "Stars earned"),
-               ("prs", "Pull requests"), ("issues", "Issues opened")]
-    labels = []
-    for i, (key, label) in enumerate(metrics):
-        (number,) = values("stats", key)
-        x, y = 20 + i % 2 * 178, 77 + i // 2 * 63
-        body += text(x, y, number, 26, WHITE, 700)
-        body += text(x, y + 19, label, 13, MUTED)
-        labels.append(f"{label}: {number}")
-    card("activity", ", ".join(labels), 184, body)
-
-
-def languages():
-    rows = values("top-langs", "lang-name")
-    if not 1 <= len(rows) <= len(PALETTE):
-        raise ValueError("Expected one to eight language shares")
-    shares = [row.rsplit(maxsplit=1) for row in rows]
-    numbers = [float(pct.rstrip("%")) for _, pct in shares]
-    total = sum(numbers)
-    if not 99.9 <= total <= 100.1:
-        raise ValueError(f"Unexpected language total: {total}")
-    body = text(20, 29, "Languages by code size", 17, MINT, 700)
-    start = 20
-    for i, (name, pct) in enumerate(shares):
-        color = PALETTE[i]
-        width = 316 * numbers[i] / total
-        body += f'<rect x="{start:.2f}" y="44" width="{width:.2f}" height="10" fill="{color}"/>'
-        start += width
-        x, y = 20 + i % 2 * 168, 81 + i // 2 * 27
-        body += f'<circle cx="{x+4}" cy="{y-4}" r="4" fill="{color}"/>'
-        label = name if len(name) <= 12 else name[:11] + "…"
-        body += text(x+15, y, label, 13 if len(label) <= 10 else 11)
-        body += text(x+148, y, pct, 12, MUTED, anchor="end")
-    card("languages", ", ".join(rows), 184, body)
 
 
 PROJECTS = [
@@ -88,18 +135,30 @@ PROJECTS = [
 ]
 
 
-def project(slug, title, first, second, stack):
-    stars = values(f"pin-{slug}", "stargazers")
+def project(slug, title, first, second, stack, stars):
     body = text(19, 31, title, 17, WHITE, 700)
     body += text(19, 59, first, 14, MUTED) + text(19, 79, second, 14, MUTED)
     body += text(19, 110, stack, 13, MINT, 700)
-    if stars:
-        body += text(336, 30, f"★ {stars[0]}", 14, GOLD, anchor="end")
+    body += text(336, 30, f"★ {stars}", 14, GOLD, anchor="end")
     card(f"work-{slug}", f"{title} — {first} {second}", 128, body)
 
 
+def render(metrics, stars):
+    # Only public aggregates go to the renderer. The GitHub token stays on the runner.
+    response = request(RENDERER, metrics)
+    activity = validate(response["activity"], "commits", 1)
+    languages = validate(response["languages"], "lang-name", len(metrics["languages"]))
+    for key in ("stars", "commits", "prs", "issues"):
+        node = ET.fromstring(activity).find(f'.//*[@data-testid="{key}"]')
+        if node is None or int(node.text.replace(",", "")) != metrics[key]:
+            raise ValueError(f"Unexpected value for {key}")
+    names = {"robot-dhtd18a2hn-2025": "robot_dhtd18a2hn_2025"}
+    for info in PROJECTS:
+        project(*info, stars[names.get(info[0], info[0])])
+    for name, svg in (("activity", activity), ("languages", languages)):
+        with (PROFILE / f"{name}.svg").open("w", encoding="utf-8", newline="\n") as out:
+            out.write(svg)
+
+
 if __name__ == "__main__":
-    activity()
-    languages()
-    for project_info in PROJECTS:
-        project(*project_info)
+    render(*collect())
