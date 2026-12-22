@@ -87,11 +87,11 @@
       <rect mask="url(#rect-mask)" data-testid="lang-progress" x="0" y="0" width="133.49" height="8" fill="#65e4c4" />
       <rect mask="url(#rect-mask)" data-testid="lang-progress" x="133.49" y="0" width="102.68" height="8" fill="#78baff" />
       <rect mask="url(#rect-mask)" data-testid="lang-progress" x="236.17000000000002" y="0" width="84.21" height="8" fill="#f4c47c" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="320.38" y="0" width="25.37" height="8" fill="#c4a4fd" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="345.75" y="0" width="15.69" height="8" fill="#fe9283" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="361.44" y="0" width="15.13" height="8" fill="#74daef" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="376.57" y="0" width="17.09" height="8" fill="#f796c5" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="383.65999999999997" y="0" width="16.35" height="8" fill="#a3cc78" />
+      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="320.38" y="0" width="25.36" height="8" fill="#c4a4fd" />
+      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="345.74" y="0" width="15.69" height="8" fill="#fe9283" />
+      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="361.43" y="0" width="15.13" height="8" fill="#74daef" />
+      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="376.56" y="0" width="17.09" height="8" fill="#f796c5" />
+      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="383.65" y="0" width="16.35" height="8" fill="#a3cc78" />
       <g transform="translate(0, 25)">
         <g transform="translate(0, 0)">
           <g transform="translate(0, 0)">
