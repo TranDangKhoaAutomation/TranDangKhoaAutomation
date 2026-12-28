@@ -1,165 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="448" height="198" viewBox="-4 -4 448 198" fill="none" role="img" aria-labelledby="descId">
-  <title id="titleId">Languages by code size</title>
-  <desc id="descId">C 34.20%, Python 26.39%, JavaScript 21.57%, CSS 6.50%, HTML 4.02%, PHP 3.88%, QML 1.82%, SIP 1.63%</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="254"
+     viewBox="-4 -4 448 254" role="img" aria-labelledby="title desc"
+     font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Languages Used (By File Size)</title>
+  <desc id="desc">C 33.17%, Python 25.59%, JavaScript 20.92%, CSS 6.30%, HTML 3.90%, PHP 3.76%, QML 1.76%, SIP 1.58%, Assembly 0.60%, Pascal 0.51%, C++ 0.41%, Other 1.51%</desc>
   <style>
-          .header {
-            font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
-            fill: #65e4c4;
-            animation: fadeInAnimation 0.8s ease-in-out forwards;
-          }
-          @supports(-moz-appearance: auto) {
-            /* Selector detects Firefox */
-            .header { font-size: 15.5px; }
-          }
-
-    @keyframes slideInAnimation {
-      from {
-        width: 0;
-      }
-      to {
-        width: calc(100%-100px);
-      }
+    @keyframes enter {
+      from { transform: translateX(-82px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
     }
-    @keyframes growWidthAnimation {
-      from {
-        width: 0;
-      }
-      to {
-        width: 100%;
-      }
+    @keyframes reveal {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
     }
-    .stat {
-      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #e1eff6;
+    @media (prefers-reduced-motion: no-preference) {
+      .row { animation: enter .85s cubic-bezier(.2,.7,.25,1) both; }
+      .bar { transform-origin: 25px 0; animation: reveal 1.2s ease-in-out both; }
     }
-    @supports(-moz-appearance: auto) {
-      /* Selector detects Firefox */
-      .stat { font-size:12px; }
-    }
-    .bold { font-weight: 700 }
-    .lang-name {
-      font: 400 11px "Segoe UI", Ubuntu, Sans-Serif;
-      fill: #e1eff6;
-    }
-    .stagger {
-      opacity: 0;
-      animation: fadeInAnimation 0.3s ease-in-out forwards;
-    }
-    #rect-mask rect{
-      animation: slideInAnimation 1s ease-in-out forwards;
-    }
-    .lang-progress{
-      animation: growWidthAnimation 0.6s ease-in-out forwards;
-    }
-
-
-
-      /* Animations */
-      @keyframes scaleInAnimation {
-        from {
-          transform: translate(-5px, 5px) scale(0);
-        }
-        to {
-          transform: translate(-5px, 5px) scale(1);
-        }
-      }
-      @keyframes fadeInAnimation {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-
-          * { animation-duration: 0s !important; animation-delay: 0s !important; }
-        .lang-name { font-size: 14px; }
-    .header { font: 700 21px 'Segoe UI', Arial, sans-serif; fill: #112b3c; }
-    .stat, .lang-name { font: 400 16px 'Segoe UI', Arial, sans-serif; fill: #344f63; }
-    .stat[data-testid] { font-weight: 700; fill: #112b3c; }
-    .icon, .rank-text { fill: #00796e; }
-    .rank-circle, .rank-circle-rim { stroke: #00796e; }
   </style>
-  <rect data-testid="card-bg" x="0.5" y="0.5" rx="14" height="189" stroke="#d5e0e8" width="439" fill="#f8fafc" stroke-opacity="1" />
-  <g data-testid="card-title" transform="translate(25, 35)">
-    <g transform="translate(0, 0)">
-      <text x="0" y="0" class="header" data-testid="header">Languages by code size</text>
-    </g>
-  </g>
-  <g data-testid="main-card-body" transform="translate(0, 55)">
-    <svg data-testid="lang-items" x="25">
-      <mask id="rect-mask">
-        <rect x="0" y="0" width="390" height="8" fill="white" rx="5" />
-      </mask>
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="0" y="0" width="133.38" height="8" fill="#00796e" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="133.38" y="0" width="102.91" height="8" fill="#2168c4" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="236.29" y="0" width="84.14" height="8" fill="#a75400" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="320.43" y="0" width="25.34" height="8" fill="#7850bf" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="345.77" y="0" width="15.68" height="8" fill="#d74847" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="361.45" y="0" width="15.12" height="8" fill="#09809b" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="376.57" y="0" width="17.08" height="8" fill="#b7387d" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="383.65" y="0" width="16.34" height="8" fill="#558228" />
-      <g transform="translate(0, 25)">
-        <g transform="translate(0, 0)">
-          <g transform="translate(0, 0)">
-            <g class="stagger" style="animation-delay: 450ms">
-              <circle cx="5" cy="6" r="5" fill="#00796e" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">C<tspan x="180" text-anchor="end" fill="#496378">34.20%</tspan>
-              </text>
-            </g>
-          </g>
-          <g transform="translate(0, 25)">
-            <g class="stagger" style="animation-delay: 600ms">
-              <circle cx="5" cy="6" r="5" fill="#2168c4" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">Python<tspan x="180" text-anchor="end" fill="#496378">26.39%</tspan>
-              </text>
-            </g>
-          </g>
-          <g transform="translate(0, 50)">
-            <g class="stagger" style="animation-delay: 750ms">
-              <circle cx="5" cy="6" r="5" fill="#a75400" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">JavaScript<tspan x="180" text-anchor="end" fill="#496378">21.57%</tspan>
-              </text>
-            </g>
-          </g>
-          <g transform="translate(0, 75)">
-            <g class="stagger" style="animation-delay: 900ms">
-              <circle cx="5" cy="6" r="5" fill="#7850bf" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">CSS<tspan x="180" text-anchor="end" fill="#496378">6.50%</tspan>
-              </text>
-            </g>
-          </g>
-        </g>
-        <g transform="translate(210, 0)">
-          <g transform="translate(0, 0)">
-            <g class="stagger" style="animation-delay: 450ms">
-              <circle cx="5" cy="6" r="5" fill="#d74847" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">HTML<tspan x="180" text-anchor="end" fill="#496378">4.02%</tspan>
-              </text>
-            </g>
-          </g>
-          <g transform="translate(0, 25)">
-            <g class="stagger" style="animation-delay: 600ms">
-              <circle cx="5" cy="6" r="5" fill="#09809b" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">PHP<tspan x="180" text-anchor="end" fill="#496378">3.88%</tspan>
-              </text>
-            </g>
-          </g>
-          <g transform="translate(0, 50)">
-            <g class="stagger" style="animation-delay: 750ms">
-              <circle cx="5" cy="6" r="5" fill="#b7387d" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">QML<tspan x="180" text-anchor="end" fill="#496378">1.82%</tspan>
-              </text>
-            </g>
-          </g>
-          <g transform="translate(0, 75)">
-            <g class="stagger" style="animation-delay: 900ms">
-              <circle cx="5" cy="6" r="5" fill="#558228" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">SIP<tspan x="180" text-anchor="end" fill="#496378">1.63%</tspan>
-              </text>
-            </g>
-          </g>
-        </g>
-      </g>
-    </svg>
-  </g>
+  <rect x=".5" y=".5" width="439" height="245" rx="12" fill="#f8fafc" stroke="#d5e0e8"/>
+  <text x="25" y="37" fill="#112b3c" font-size="19" font-weight="600" text-anchor="start">Languages Used (By File Size)</text>
+  <clipPath id="track"><rect x="25" y="56" width="390" height="10" rx="5"/></clipPath>
+  <g clip-path="url(#track)"><g class="bar"><rect x="25.000" y="56" width="129.344" height="10" fill="#555555"/><rect x="154.344" y="56" width="99.787" height="10" fill="#3572A5"/><rect x="254.132" y="56" width="81.587" height="10" fill="#f1e05a"/><rect x="335.719" y="56" width="24.577" height="10" fill="#663399"/><rect x="360.296" y="56" width="15.203" height="10" fill="#e34c26"/><rect x="375.499" y="56" width="14.664" height="10" fill="#4F5D95"/><rect x="390.163" y="56" width="6.866" height="10" fill="#44a51c"/><rect x="397.028" y="56" width="6.149" height="10" fill="#4E8D83"/><rect x="403.178" y="56" width="2.325" height="10" fill="#6E4C13"/><rect x="405.503" y="56" width="2.000" height="10" fill="#E3F171"/><rect x="407.503" y="56" width="1.599" height="10" fill="#f34b7d"/><rect x="409.102" y="56" width="5.898" height="10" fill="#8b949e"/></g></g>
+  <g class="row" style="animation-delay:0ms"><circle cx="31" cy="90" r="5.5" fill="#555555"/><text x="44" y="95" fill="#112b3c" font-size="15" font-weight="600" text-anchor="start">C</text><text x="205" y="95" fill="#496378" font-size="15" font-weight="400" text-anchor="end">33.17%</text></g>
+  <g class="row" style="animation-delay:300ms"><circle cx="31" cy="116" r="5.5" fill="#3572A5"/><text x="44" y="121" fill="#112b3c" font-size="15" font-weight="600" text-anchor="start">Python</text><text x="205" y="121" fill="#496378" font-size="15" font-weight="400" text-anchor="end">25.59%</text></g>
+  <g class="row" style="animation-delay:600ms"><circle cx="31" cy="142" r="5.5" fill="#f1e05a"/><text x="44" y="147" fill="#112b3c" font-size="15" font-weight="600" text-anchor="start">JavaScript</text><text x="205" y="147" fill="#496378" font-size="15" font-weight="400" text-anchor="end">20.92%</text></g>
+  <g class="row" style="animation-delay:900ms"><circle cx="31" cy="168" r="5.5" fill="#663399"/><text x="44" y="173" fill="#112b3c" font-size="15" font-weight="600" text-anchor="start">CSS</text><text x="205" y="173" fill="#496378" font-size="15" font-weight="400" text-anchor="end">6.30%</text></g>
+  <g class="row" style="animation-delay:1200ms"><circle cx="31" cy="194" r="5.5" fill="#e34c26"/><text x="44" y="199" fill="#112b3c" font-size="15" font-weight="600" text-anchor="start">HTML</text><text x="205" y="199" fill="#496378" font-size="15" font-weight="400" text-anchor="end">3.90%</text></g>
+  <g class="row" style="animation-delay:1500ms"><circle cx="31" cy="220" r="5.5" fill="#4F5D95"/><text x="44" y="225" fill="#112b3c" font-size="15" font-weight="600" text-anchor="start">PHP</text><text x="205" y="225" fill="#496378" font-size="15" font-weight="400" text-anchor="end">3.76%</text></g>
+  <g class="row" style="animation-delay:150ms"><circle cx="241" cy="90" r="5.5" fill="#44a51c"/><text x="254" y="95" fill="#112b3c" font-size="15" font-weight="600" text-anchor="start">QML</text><text x="415" y="95" fill="#496378" font-size="15" font-weight="400" text-anchor="end">1.76%</text></g>
+  <g class="row" style="animation-delay:450ms"><circle cx="241" cy="116" r="5.5" fill="#4E8D83"/><text x="254" y="121" fill="#112b3c" font-size="15" font-weight="600" text-anchor="start">SIP</text><text x="415" y="121" fill="#496378" font-size="15" font-weight="400" text-anchor="end">1.58%</text></g>
+  <g class="row" style="animation-delay:750ms"><circle cx="241" cy="142" r="5.5" fill="#6E4C13"/><text x="254" y="147" fill="#112b3c" font-size="15" font-weight="600" text-anchor="start">Assembly</text><text x="415" y="147" fill="#496378" font-size="15" font-weight="400" text-anchor="end">0.60%</text></g>
+  <g class="row" style="animation-delay:1050ms"><circle cx="241" cy="168" r="5.5" fill="#E3F171"/><text x="254" y="173" fill="#112b3c" font-size="15" font-weight="600" text-anchor="start">Pascal</text><text x="415" y="173" fill="#496378" font-size="15" font-weight="400" text-anchor="end">0.51%</text></g>
+  <g class="row" style="animation-delay:1350ms"><circle cx="241" cy="194" r="5.5" fill="#f34b7d"/><text x="254" y="199" fill="#112b3c" font-size="15" font-weight="600" text-anchor="start">C++</text><text x="415" y="199" fill="#496378" font-size="15" font-weight="400" text-anchor="end">0.41%</text></g>
+  <g class="row" style="animation-delay:1650ms"><circle cx="241" cy="220" r="5.5" fill="#8b949e"/><text x="254" y="225" fill="#112b3c" font-size="15" font-weight="600" text-anchor="start">Other</text><text x="415" y="225" fill="#496378" font-size="15" font-weight="400" text-anchor="end">1.51%</text></g>
 </svg>
