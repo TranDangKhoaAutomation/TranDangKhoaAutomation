@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="190" viewBox="0 0 440 190" fill="none" role="img" aria-labelledby="descId">
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="198" viewBox="-4 -4 448 198" fill="none" role="img" aria-labelledby="descId">
   <title id="titleId">Languages by code size</title>
-  <desc id="descId">C 34.23%, Python 26.33%, JavaScript 21.59%, CSS 6.50%, HTML 4.02%, PHP 3.88%, QML 1.82%, SIP 1.63%</desc>
+  <desc id="descId">C 34.20%, Python 26.39%, JavaScript 21.57%, CSS 6.50%, HTML 4.02%, PHP 3.88%, QML 1.82%, SIP 1.63%</desc>
   <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
@@ -72,8 +72,14 @@
       }
 
           * { animation-duration: 0s !important; animation-delay: 0s !important; }
-        .lang-name { font-size: 14px; }</style>
-  <rect data-testid="card-bg" x="0.5" y="0.5" rx="14" height="99%" stroke="#294452" width="439" fill="#0e2130" stroke-opacity="1" />
+        .lang-name { font-size: 14px; }
+    .header { font: 700 21px 'Segoe UI', Arial, sans-serif; fill: #f2f8ff; }
+    .stat, .lang-name { font: 400 16px 'Segoe UI', Arial, sans-serif; fill: #cedeeb; }
+    .stat[data-testid] { font-weight: 700; fill: #f2f8ff; }
+    .icon, .rank-text { fill: #54dfc3; }
+    .rank-circle, .rank-circle-rim { stroke: #54dfc3; }
+  </style>
+  <rect data-testid="card-bg" x="0.5" y="0.5" rx="14" height="189" stroke="#2a404f" width="439" fill="#101c27" stroke-opacity="1" />
   <g data-testid="card-title" transform="translate(25, 35)">
     <g transform="translate(0, 0)">
       <text x="0" y="0" class="header" data-testid="header">Languages by code size</text>
@@ -84,41 +90,41 @@
       <mask id="rect-mask">
         <rect x="0" y="0" width="390" height="8" fill="white" rx="5" />
       </mask>
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="0" y="0" width="133.49" height="8" fill="#65e4c4" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="133.49" y="0" width="102.68" height="8" fill="#78baff" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="236.17000000000002" y="0" width="84.21" height="8" fill="#f4c47c" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="320.38" y="0" width="25.36" height="8" fill="#c4a4fd" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="345.74" y="0" width="15.69" height="8" fill="#fe9283" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="361.43" y="0" width="15.13" height="8" fill="#74daef" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="376.56" y="0" width="17.09" height="8" fill="#f796c5" />
-      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="383.65" y="0" width="16.35" height="8" fill="#a3cc78" />
+      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="0" y="0" width="133.38" height="8" fill="#54dfc3" />
+      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="133.38" y="0" width="102.91" height="8" fill="#80baff" />
+      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="236.29" y="0" width="84.14" height="8" fill="#ffc267" />
+      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="320.43" y="0" width="25.34" height="8" fill="#c1a2ff" />
+      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="345.77" y="0" width="15.68" height="8" fill="#ff9185" />
+      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="361.45" y="0" width="15.12" height="8" fill="#65d4f5" />
+      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="376.57" y="0" width="17.08" height="8" fill="#f796c5" />
+      <rect mask="url(#rect-mask)" data-testid="lang-progress" x="383.65" y="0" width="16.34" height="8" fill="#a3d47d" />
       <g transform="translate(0, 25)">
         <g transform="translate(0, 0)">
           <g transform="translate(0, 0)">
             <g class="stagger" style="animation-delay: 450ms">
-              <circle cx="5" cy="6" r="5" fill="#65e4c4" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">C<tspan x="180" text-anchor="end" fill="#bbd1df">34.23%</tspan>
+              <circle cx="5" cy="6" r="5" fill="#54dfc3" />
+              <text data-testid="lang-name" x="15" y="10" class="lang-name">C<tspan x="180" text-anchor="end" fill="#aac1d1">34.20%</tspan>
               </text>
             </g>
           </g>
           <g transform="translate(0, 25)">
             <g class="stagger" style="animation-delay: 600ms">
-              <circle cx="5" cy="6" r="5" fill="#78baff" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">Python<tspan x="180" text-anchor="end" fill="#bbd1df">26.33%</tspan>
+              <circle cx="5" cy="6" r="5" fill="#80baff" />
+              <text data-testid="lang-name" x="15" y="10" class="lang-name">Python<tspan x="180" text-anchor="end" fill="#aac1d1">26.39%</tspan>
               </text>
             </g>
           </g>
           <g transform="translate(0, 50)">
             <g class="stagger" style="animation-delay: 750ms">
-              <circle cx="5" cy="6" r="5" fill="#f4c47c" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">JavaScript<tspan x="180" text-anchor="end" fill="#bbd1df">21.59%</tspan>
+              <circle cx="5" cy="6" r="5" fill="#ffc267" />
+              <text data-testid="lang-name" x="15" y="10" class="lang-name">JavaScript<tspan x="180" text-anchor="end" fill="#aac1d1">21.57%</tspan>
               </text>
             </g>
           </g>
           <g transform="translate(0, 75)">
             <g class="stagger" style="animation-delay: 900ms">
-              <circle cx="5" cy="6" r="5" fill="#c4a4fd" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">CSS<tspan x="180" text-anchor="end" fill="#bbd1df">6.50%</tspan>
+              <circle cx="5" cy="6" r="5" fill="#c1a2ff" />
+              <text data-testid="lang-name" x="15" y="10" class="lang-name">CSS<tspan x="180" text-anchor="end" fill="#aac1d1">6.50%</tspan>
               </text>
             </g>
           </g>
@@ -126,29 +132,29 @@
         <g transform="translate(210, 0)">
           <g transform="translate(0, 0)">
             <g class="stagger" style="animation-delay: 450ms">
-              <circle cx="5" cy="6" r="5" fill="#fe9283" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">HTML<tspan x="180" text-anchor="end" fill="#bbd1df">4.02%</tspan>
+              <circle cx="5" cy="6" r="5" fill="#ff9185" />
+              <text data-testid="lang-name" x="15" y="10" class="lang-name">HTML<tspan x="180" text-anchor="end" fill="#aac1d1">4.02%</tspan>
               </text>
             </g>
           </g>
           <g transform="translate(0, 25)">
             <g class="stagger" style="animation-delay: 600ms">
-              <circle cx="5" cy="6" r="5" fill="#74daef" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">PHP<tspan x="180" text-anchor="end" fill="#bbd1df">3.88%</tspan>
+              <circle cx="5" cy="6" r="5" fill="#65d4f5" />
+              <text data-testid="lang-name" x="15" y="10" class="lang-name">PHP<tspan x="180" text-anchor="end" fill="#aac1d1">3.88%</tspan>
               </text>
             </g>
           </g>
           <g transform="translate(0, 50)">
             <g class="stagger" style="animation-delay: 750ms">
               <circle cx="5" cy="6" r="5" fill="#f796c5" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">QML<tspan x="180" text-anchor="end" fill="#bbd1df">1.82%</tspan>
+              <text data-testid="lang-name" x="15" y="10" class="lang-name">QML<tspan x="180" text-anchor="end" fill="#aac1d1">1.82%</tspan>
               </text>
             </g>
           </g>
           <g transform="translate(0, 75)">
             <g class="stagger" style="animation-delay: 900ms">
-              <circle cx="5" cy="6" r="5" fill="#a3cc78" />
-              <text data-testid="lang-name" x="15" y="10" class="lang-name">SIP<tspan x="180" text-anchor="end" fill="#bbd1df">1.63%</tspan>
+              <circle cx="5" cy="6" r="5" fill="#a3d47d" />
+              <text data-testid="lang-name" x="15" y="10" class="lang-name">SIP<tspan x="180" text-anchor="end" fill="#aac1d1">1.63%</tspan>
               </text>
             </g>
           </g>

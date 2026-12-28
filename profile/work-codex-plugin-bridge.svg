@@ -1,11 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="151"
-     viewBox="0 0 356 128" role="img" aria-labelledby="title"
-     font-family="Arial, sans-serif">
-  <title id="title">Codex Plugin Bridge — Connect AI assistants to engineering tools on Windows with scoped access.</title>
-  <rect x=".5" y=".5" width="355" height="127" rx="12" fill="#0e2130" stroke="#294452"/>
-  <text x="19" y="31" fill="#f2f8ff" font-size="17" font-weight="700" text-anchor="start">Codex Plugin Bridge</text>
-  <text x="19" y="59" fill="#bbd1df" font-size="14" font-weight="400" text-anchor="start">Connect AI assistants to engineering</text>
-  <text x="19" y="79" fill="#bbd1df" font-size="14" font-weight="400" text-anchor="start">tools on Windows with scoped access.</text>
-  <text x="19" y="110" fill="#65e4c4" font-size="13" font-weight="700" text-anchor="start">MCP  /  Windows</text>
-  <text x="336" y="30" fill="#f4c47c" font-size="14" font-weight="400" text-anchor="end">★ 1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="174"
+     viewBox="-4 -4 448 174" role="img" aria-labelledby="title desc"
+     font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Codex Plugin Bridge</title>
+  <desc id="desc">Connect AI assistants to engineering tools on Windows with scoped access. MCP  ·  Windows. Stars: 1</desc>
+  <rect x=".5" y=".5" width="439" height="165" rx="14" fill="#101c27" stroke="#2a404f"/>
+  <rect x="24" y="19" width="38" height="38" rx="10" fill="#c1a2ff" opacity=".12"/>
+  <g stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="2">
+    <path transform="translate(31 26)" d="M9 8l-5 4 5 4 M15 8l5 4-5 4 M14 4l-4 16" stroke="#c1a2ff"/>
+    <path transform="translate(397 135)" d="M1 13L14 0M3 0H14V11" stroke="#aac1d1"/>
+    <path transform="translate(378 29)" d="M9 1 11.5 6.3 17.5 7 13 11 14.2 17 9 14 3.8 17 5 11 .5 7 6.5 6.3Z"
+          stroke="#ffcb77" stroke-width="1.6" fill="#ffcb77" fill-opacity=".16"/>
+  </g>
+  <text x="76" y="45" fill="#f2f8ff" font-size="21" font-weight="700" text-anchor="start">Codex Plugin Bridge</text>
+  <text x="414" y="44" fill="#cedeeb" font-size="17" font-weight="600" text-anchor="end">1</text>
+  <text x="25" y="84" fill="#cedeeb" font-size="17" font-weight="400" text-anchor="start">Connect AI assistants to engineering</text>
+  <text x="25" y="107" fill="#cedeeb" font-size="17" font-weight="400" text-anchor="start">tools on Windows with scoped access.</text>
+  <text x="25" y="145" fill="#c1a2ff" font-size="16" font-weight="600" text-anchor="start">MCP  ·  Windows</text>
 </svg>

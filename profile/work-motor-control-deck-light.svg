@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="174"
+     viewBox="-4 -4 448 174" role="img" aria-labelledby="title desc"
+     font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Motor Control Deck</title>
+  <desc id="desc">Test up to four motors from a PC over USB CDC or UART. STM32  ·  Python. Stars: 1</desc>
+  <rect x=".5" y=".5" width="439" height="165" rx="14" fill="#f8fafc" stroke="#d5e0e8"/>
+  <rect x="24" y="19" width="38" height="38" rx="10" fill="#2168c4" opacity=".12"/>
+  <g stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="2">
+    <path transform="translate(31 26)" d="M3.5 18a10 10 0 1 1 17 0H3.5Z M12 14l5-6 M5 12h1 M12 5v1 M18 12h1" stroke="#2168c4"/>
+    <path transform="translate(397 135)" d="M1 13L14 0M3 0H14V11" stroke="#496378"/>
+    <path transform="translate(378 29)" d="M9 1 11.5 6.3 17.5 7 13 11 14.2 17 9 14 3.8 17 5 11 .5 7 6.5 6.3Z"
+          stroke="#a95800" stroke-width="1.6" fill="#a95800" fill-opacity=".16"/>
+  </g>
+  <text x="76" y="45" fill="#112b3c" font-size="21" font-weight="700" text-anchor="start">Motor Control Deck</text>
+  <text x="414" y="44" fill="#344f63" font-size="17" font-weight="600" text-anchor="end">1</text>
+  <text x="25" y="84" fill="#344f63" font-size="17" font-weight="400" text-anchor="start">Test up to four motors from a PC over</text>
+  <text x="25" y="107" fill="#344f63" font-size="17" font-weight="400" text-anchor="start">USB CDC or UART.</text>
+  <text x="25" y="145" fill="#2168c4" font-size="16" font-weight="600" text-anchor="start">STM32  ·  Python</text>
+</svg>

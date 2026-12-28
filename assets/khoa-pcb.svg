@@ -1,45 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="226" viewBox="0 0 1000 226" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="248" viewBox="0 0 1000 248" role="img" aria-labelledby="title description">
   <title id="title">Trần Đăng Khoa · Embedded systems and automation</title>
-  <desc id="desc">A circuit board with a TDK microcontroller, copper pads and turquoise signal traces.</desc>
+  <desc id="description">UNETI, Vietnam. A TDK microcontroller surrounded by copper pads and printed circuit traces.</desc>
   <defs>
     <linearGradient id="board" x2="1" y2=".25">
-      <stop stop-color="#0a1825"/><stop offset=".6" stop-color="#0c2230"/><stop offset="1" stop-color="#0a383e"/>
+      <stop stop-color="#0e1b28"/><stop offset=".52" stop-color="#0e2231"/><stop offset="1" stop-color="#0b363f"/>
     </linearGradient>
-    <linearGradient id="case" x2=".7" y2="1">
-      <stop stop-color="#244050"/><stop offset="1" stop-color="#091823"/>
+    <linearGradient id="package" x2=".45" y2="1">
+      <stop stop-color="#314b5d"/><stop offset=".55" stop-color="#183145"/><stop offset="1" stop-color="#0c1e30"/>
     </linearGradient>
-    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="3" r="1.1" fill="#72d1c2" opacity=".19"/>
+    <linearGradient id="gold">
+      <stop stop-color="#b56c2c"/><stop offset=".46" stop-color="#ffe6ae"/><stop offset="1" stop-color="#d09248"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.15" fill="#77c6c7" opacity=".25"/>
     </pattern>
-    <clipPath id="edge"><rect width="1000" height="226" rx="18"/></clipPath>
-    <g id="via" stroke="#e8b96e" stroke-width="2.6" fill="#0a2430"><circle r="4.5"/></g>
-    <g id="bus">
-      <path d="M56 -42h30l34 -34h59l32 -32h72 M56 -30h41l31 -31h89 M56 -18h54l26 -26h38l31 31h86 M56 -6h65l17 -17h18 M56 6h95l22 22h104 M56 18h74l46 46h36 M56 30h56l52 52h74 M56 42h37l83 83" fill="none" stroke="#318885" stroke-width="2"/>
-      <path d="M56 -18h54l26 -26h38l31 31h86 M56 30h56l52 52h74" fill="none" stroke="#5de0c0" stroke-width="2.5"/>
-      <use xlink:href="#via" x="217" y="-61"/><use xlink:href="#via" x="156" y="-23"/><use xlink:href="#via" x="212" y="64"/>
+    <clipPath id="edge"><rect width="1000" height="248" rx="20"/></clipPath>
+    <g id="via">
+      <circle r="5" fill="#f7c377"/><circle r="2.5" fill="#102b39"/>
     </g>
-    <clipPath id="left"><rect x="0" y="-113" width="226" height="226"/></clipPath>
-    <path id="pins" stroke="#edc587" stroke-width="6" d="M52 -42h16 M52 -30h16 M52 -18h16 M52 -6h16 M52 6h16 M52 18h16 M52 30h16 M52 42h16"/>
+    <g id="traces">
+      <g fill="none" stroke-linejoin="round" stroke-width="2.2">
+        <path stroke="#33797e" d="M72 -48h21l52 -52h37l26 -26 M72 -36h26l45 -45h69 M72 -24h36l39 -39h95 M72 -12h50l33 -33h21 M72 0h96l24 -24h45 M72 12h69l19 19h78 M72 24h51l25 25h42l25 25h27 M72 36h40l57 57h66 M72 48h30l44 44"/>
+        <path stroke="#5ce1be" stroke-width="3" d="M72 -24h36l39 -39h95 M72 12h69l19 19h78 M72 48h30l44 44"/>
+      </g>
+      <use xlink:href="#via" x="212" y="-81"/><use xlink:href="#via" x="176" y="-45"/>
+      <use xlink:href="#via" x="168" y="0"/><use xlink:href="#via" x="146" y="92"/>
+    </g>
+    <g id="pads" fill="#5ce1be">
+      <circle cx="-242" cy="63" r="4"/><circle cx="-237" cy="24" r="3"/>
+      <circle cx="-238" cy="-31" r="4"/><circle cx="-242" cy="-74" r="3"/>
+      <circle cx="-235" cy="-93" r="3"/>
+    </g>
+    <g id="fan" fill="none" stroke-width="2.2">
+      <path stroke="#33797e" d="M-48 -72v-17l-36 -36 M-36 -72v-24l-32 -32 M-24 -72v-31 M-12 -72v-54 M0 -72v-37l18 -18 M12 -72v-21l35 -35 M24 -72v-13l40 -40 M36 -72v-8l21 -21 M48 -72l53 -53"/>
+      <path stroke="#5ce1be" d="M-36 -72v-24l-32 -32 M12 -72v-21l35 -35"/>
+      <use xlink:href="#via" x="-24" y="-103"/><use xlink:href="#via" x="57" y="-101"/>
+    </g>
+    <rect id="pin" x="57" y="-3.5" width="21" height="7" rx="1.5" fill="url(#gold)" stroke="#744825" stroke-width=".8"/>
+    <g id="pins">
+      <use xlink:href="#pin" y="-48"/><use xlink:href="#pin" y="-36"/><use xlink:href="#pin" y="-24"/>
+      <use xlink:href="#pin" y="-12"/><use xlink:href="#pin"/><use xlink:href="#pin" y="12"/>
+      <use xlink:href="#pin" y="24"/><use xlink:href="#pin" y="36"/><use xlink:href="#pin" y="48"/>
+    </g>
+    <g id="cap">
+      <rect width="27" height="12" rx="2" fill="#744825" opacity=".24"/>
+      <rect x="1" y="1" width="25" height="10" rx="2" fill="#f7c377"/>
+      <rect x="7" y="1" width="13" height="10" fill="#1b3542"/>
+    </g>
   </defs>
   <g clip-path="url(#edge)">
-    <rect width="1000" height="226" fill="url(#board)"/>
-    <rect width="1000" height="226" fill="url(#grid)"/>
-    <g transform="translate(782 113)">
-      <use xlink:href="#bus"/><use xlink:href="#bus" transform="rotate(180)" clip-path="url(#left)"/>
-      <use xlink:href="#bus" transform="rotate(90)"/><use xlink:href="#bus" transform="rotate(270)"/>
+    <rect width="1000" height="248" fill="url(#board)"/>
+    <rect width="1000" height="248" fill="url(#dots)"/>
+    <g transform="translate(777 124)">
+      <use xlink:href="#traces"/><use xlink:href="#traces" transform="rotate(180)"/>
+      <use xlink:href="#pads"/>
+      <use xlink:href="#fan"/><use xlink:href="#fan" transform="rotate(180)"/>
+      <use xlink:href="#cap" x="100" y="-111"/><use xlink:href="#cap" x="100" y="-94"/>
+      <use xlink:href="#cap" x="-127" y="82"/><use xlink:href="#cap" x="-127" y="99"/>
+      <path d="M-85 -65V-85H-65 M65 -85H85V-65 M85 65V85H65 M-65 85H-85V65" fill="none" stroke="#f3f9ff" opacity=".5" stroke-width="2"/>
+      <rect x="-66" y="-60" width="132" height="134" rx="14" fill="#020b13" opacity=".18"/>
       <use xlink:href="#pins"/><use xlink:href="#pins" transform="rotate(90)"/>
       <use xlink:href="#pins" transform="rotate(180)"/><use xlink:href="#pins" transform="rotate(270)"/>
-      <rect x="-55" y="-55" width="110" height="110" rx="9" fill="#071520" stroke="#6f959e" stroke-width="2"/>
-      <rect x="-49" y="-49" width="98" height="98" rx="6" fill="url(#case)"/>
-      <circle cx="-37" cy="-37" r="4" fill="#ffe0a5"/>
-      <text text-anchor="middle" y="6" font-family="monospace" font-size="32" font-weight="bold" fill="#d7f5f2">TDK</text>
-      <path d="M-25 23h12v-9h10v9h12v-9h10v9h8" fill="none" stroke="#5de0c0" stroke-width="2"/>
+      <rect x="-62" y="-62" width="124" height="124" rx="11" fill="#081723" stroke="#7396a7" stroke-width="1.6"/>
+      <rect x="-56" y="-56" width="112" height="112" rx="7" fill="url(#package)" stroke="#395367"/>
+      <circle cx="-42" cy="-42" r="4" fill="#f8cc86"/>
+      <text text-anchor="middle" y="6" font-family="Consolas, monospace" font-size="36" font-weight="bold" fill="#edfcff">TDK</text>
+      <path d="M-30 26h12V16h12v10H6V16h12v10h12" fill="none" stroke="#62e5c5" stroke-width="2.4"/>
     </g>
     <g transform="translate(43 0)">
-      <path d="M0 47h11V34h13v13h13V34h13v13h11" stroke="#62e5c5" stroke-width="3" fill="none"/>
-      <text x="76" y="47" font-family="monospace" font-size="19" letter-spacing="2" font-weight="bold" fill="#73e8cd">UNETI  /  VIETNAM</text>
-      <text y="128" font-family="Arial, sans-serif" font-size="61" font-weight="bold" letter-spacing="-1.6" fill="#f5fafd">Trần Đăng Khoa</text>
-      <text y="179" font-family="Arial, sans-serif" font-size="27" fill="#c1dce4">Embedded systems &amp; automation</text>
+      <path d="M0 55h11V41h13v14h13V41h13v14h11" stroke="#63e5c9" stroke-width="3.5" fill="none"/>
+      <text x="78" y="55" font-family="Consolas, monospace" font-size="21" letter-spacing="2.5" font-weight="bold" fill="#63e5c9">UNETI / VIETNAM</text>
+      <text y="142" font-family="Segoe UI, Arial, sans-serif" font-size="65" font-weight="bold" letter-spacing="-2.1" fill="#f3f9ff">Trần Đăng Khoa</text>
+      <text y="198" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="500" fill="#c5dce7">Embedded systems &amp; automation</text>
     </g>
+    <rect x=".75" y=".75" width="998.5" height="246.5" rx="19.25" fill="none" stroke="#294452" stroke-width="1.5"/>
   </g>
 </svg>
