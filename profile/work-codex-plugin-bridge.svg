@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="448" height="157"
-     viewBox="-4 -4 448 157" role="img" aria-labelledby="title desc"
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="167"
+     viewBox="-4 -4 448 167" role="img" aria-labelledby="title desc"
      font-family="Segoe UI, Arial, sans-serif">
   <title id="title">Codex Plugin Bridge</title>
   <desc id="desc">Connect AI assistants to engineering tools on Windows with scoped access. MCP  ·  Windows. Stars: 1</desc>
@@ -16,12 +16,37 @@
       .row { animation: enter .85s cubic-bezier(.2,.7,.25,1) both; }
       .bar { transform-origin: 25px 0; animation: reveal 1.2s ease-in-out both; }
     }
+
+    @keyframes sweep {
+      0% { transform: translateX(-115px); }
+      72%, 100% { transform: translateX(390px); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .sweep { animation: sweep 4.2s linear infinite; }
+    }
   </style>
-  <rect x=".5" y=".5" width="439" height="148" rx="12" fill="#101c27" stroke="#2a404f"/>
-  <clipPath id="panel"><rect x="1" y="1" width="438" height="146" rx="11"/></clipPath>
+  <rect x=".5" y=".5" width="439" height="158" rx="12" fill="#101c27" stroke="#2a404f"/>
+  <defs>
+    <clipPath id="panel"><rect x="1" y="1" width="438" height="156" rx="11"/></clipPath>
+    <clipPath id="divider"><rect x="25" y="51" width="390" height="4" rx="2"/></clipPath>
+    <linearGradient id="track">
+      <stop stop-color="#c1a2ff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#c1a2ff" stop-opacity=".20"/>
+    </linearGradient>
+    <linearGradient id="highlight">
+      <stop stop-color="#c1a2ff" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#c1a2ff"/>
+      <stop offset="1" stop-color="#c1a2ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#divider)">
+    <rect x="25" y="51" width="390" height="4" fill="url(#track)"/>
+    <rect class="sweep" x="25" y="51" width="115" height="4" fill="url(#highlight)"
+          transform="translate(-115 0)" style="animation-delay:570ms"/>
+  </g>
   <g clip-path="url(#panel)">
     <g class="row" style="animation-delay:450ms"><g fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path transform="translate(25 21) scale(.75)" d="M9 8l-5 4 5 4 M15 8l5 4-5 4 M14 4l-4 16" stroke="#c1a2ff"/><path transform="translate(380 23) scale(.8)" d="M10 1 12.7 6.8 19 7.6 14.4 12 15.6 18 10 15 4.4 18 5.6 12 1 7.6 7.3 6.8Z" stroke="#aac1d1"/></g><text x="55" y="37" fill="#58a6ff" font-size="19" font-weight="600" text-anchor="start">Codex Plugin Bridge</text><text x="414" y="37" fill="#f2f8ff" font-size="16" font-weight="600" text-anchor="end">1</text></g>
-    <g class="row" style="animation-delay:600ms"><text x="25" y="70" fill="#cedeeb" font-size="16" font-weight="400" text-anchor="start">Connect AI assistants to engineering</text><text x="25" y="92" fill="#cedeeb" font-size="16" font-weight="400" text-anchor="start">tools on Windows with scoped access.</text></g>
-    <g class="row" style="animation-delay:750ms"><circle cx="30.5" cy="122" r="5.5" fill="#c1a2ff"/><text x="44" y="127" fill="#f2f8ff" font-size="15" font-weight="600" text-anchor="start">MCP  ·  Windows</text><path d="M402 128l11-11 M404 117h9v9" fill="none" stroke="#aac1d1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="row" style="animation-delay:600ms"><text x="25" y="79" fill="#cedeeb" font-size="16" font-weight="400" text-anchor="start">Connect AI assistants to engineering</text><text x="25" y="101" fill="#cedeeb" font-size="16" font-weight="400" text-anchor="start">tools on Windows with scoped access.</text></g>
+    <g class="row" style="animation-delay:750ms"><circle cx="30.5" cy="131" r="5.5" fill="#c1a2ff"/><text x="44" y="136" fill="#f2f8ff" font-size="15" font-weight="600" text-anchor="start">MCP  ·  Windows</text><path d="M402 137l11-11 M404 126h9v9" fill="none" stroke="#aac1d1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
   </g>
 </svg>

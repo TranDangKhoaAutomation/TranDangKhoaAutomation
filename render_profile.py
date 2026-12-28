@@ -150,6 +150,16 @@ MOTION = """
     }
 """
 
+PROJECT_MOTION = """
+    @keyframes sweep {
+      0% { transform: translateX(-115px); }
+      72%, 100% { transform: translateX(390px); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .sweep { animation: sweep 4.2s linear infinite; }
+    }
+"""
+
 STAR_ICON = "M10 1 12.7 6.8 19 7.6 14.4 12 15.6 18 10 15 4.4 18 5.6 12 1 7.6 7.3 6.8Z"
 
 # Paths on a 20px grid in the same order as the overview.
@@ -168,13 +178,13 @@ ROWS = (
 )
 
 
-def profile_card(title, description, body, palette, height):
+def profile_card(title, description, body, palette, height, motion=MOTION):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="448" height="{height}"
      viewBox="-4 -4 448 {height}" role="img" aria-labelledby="title desc"
      font-family="Segoe UI, Arial, sans-serif">
   <title id="title">{escape(title)}</title>
   <desc id="desc">{escape(description)}</desc>
-  <style>{MOTION}  </style>
+  <style>{motion}  </style>
   <rect x=".5" y=".5" width="439" height="{height-9}" rx="12" fill="{palette.background}" stroke="{palette.border}"/>
   {body}
 </svg>
@@ -253,21 +263,38 @@ def project_card(title, first, second, stack, icon, stars, palette, index):
         + text(55, 37, title, 19, palette.heading, 600)
         + text(414, 37, count, 16, palette.title, 600, "end")
     )
-    description = text(25, 70, first, 16, palette.body) + text(25, 92, second, 16, palette.body)
+    description = text(25, 79, first, 16, palette.body) + text(25, 101, second, 16, palette.body)
     footer = (
-        f'<circle cx="30.5" cy="122" r="5.5" fill="{accent}"/>'
-        + text(44, 127, stack, 15, palette.title, 600)
-        + f'<path d="M402 128l11-11 M404 117h9v9" fill="none" stroke="{palette.muted}" '
+        f'<circle cx="30.5" cy="131" r="5.5" fill="{accent}"/>'
+        + text(44, 136, stack, 15, palette.title, 600)
+        + f'<path d="M402 137l11-11 M404 126h9v9" fill="none" stroke="{palette.muted}" '
           'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
     )
-    body = (
-        '<clipPath id="panel"><rect x="1" y="1" width="438" height="146" rx="11"/></clipPath>\n'
-        '  <g clip-path="url(#panel)">\n    '
-        + "\n    ".join([row(index, heading), row(index + 1, description), row(index + 2, footer)])
-        + "\n  </g>"
-    )
+    body = f"""<defs>
+    <clipPath id="panel"><rect x="1" y="1" width="438" height="156" rx="11"/></clipPath>
+    <clipPath id="divider"><rect x="25" y="51" width="390" height="4" rx="2"/></clipPath>
+    <linearGradient id="track">
+      <stop stop-color="{accent}" stop-opacity=".75"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity=".20"/>
+    </linearGradient>
+    <linearGradient id="highlight">
+      <stop stop-color="{accent}" stop-opacity="0"/>
+      <stop offset=".55" stop-color="{accent}"/>
+      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#divider)">
+    <rect x="25" y="51" width="390" height="4" fill="url(#track)"/>
+    <rect class="sweep" x="25" y="51" width="115" height="4" fill="url(#highlight)"
+          transform="translate(-115 0)" style="animation-delay:{index * 190}ms"/>
+  </g>
+  <g clip-path="url(#panel)">
+    {row(index, heading)}
+    {row(index + 1, description)}
+    {row(index + 2, footer)}
+  </g>"""
     summary = f"{first} {second} {stack}. Stars: {count}"
-    return profile_card(title, summary, body, palette, 157)
+    return profile_card(title, summary, body, palette, 167, MOTION + PROJECT_MOTION)
 
 
 def render(metrics, languages, stars):

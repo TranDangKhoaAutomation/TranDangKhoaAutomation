@@ -27,22 +27,22 @@ I worked on embedded control for **AGRISORT-AI**. Our team, UNETI 115, won [seco
 
 <p align="center">
   <a href="https://github.com/TranDangKhoaAutomation/Agrisort-AI"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="./profile/work-agrisort-ai.svg" /><source
-    media="(prefers-color-scheme: light)" srcset="./profile/work-agrisort-ai-light.svg" /><img
-    width="412" src="./profile/work-agrisort-ai-light.svg" alt="AGRISORT-AI — Produce sorting with QR traceability" /></picture></a>
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-agrisort-ai.svg?v=project-motion" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-agrisort-ai-light.svg?v=project-motion" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-agrisort-ai-light.svg?v=project-motion" alt="AGRISORT-AI — Produce sorting with QR traceability" /></picture></a>
   <a href="https://github.com/TranDangKhoaAutomation/Motor-Control-Deck"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="./profile/work-motor-control-deck.svg" /><source
-    media="(prefers-color-scheme: light)" srcset="./profile/work-motor-control-deck-light.svg" /><img
-    width="412" src="./profile/work-motor-control-deck-light.svg" alt="Motor Control Deck — Test four STM32-controlled motors from Python" /></picture></a>
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-motor-control-deck.svg?v=project-motion" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-motor-control-deck-light.svg?v=project-motion" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-motor-control-deck-light.svg?v=project-motion" alt="Motor Control Deck — Test four STM32-controlled motors from Python" /></picture></a>
   <br />
   <a href="https://github.com/TranDangKhoaAutomation/Robot_DHTD18A2HN_2025"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="./profile/work-robot-dhtd18a2hn-2025.svg" /><source
-    media="(prefers-color-scheme: light)" srcset="./profile/work-robot-dhtd18a2hn-2025-light.svg" /><img
-    width="412" src="./profile/work-robot-dhtd18a2hn-2025-light.svg" alt="Robot DHTD18A2HN — ESP32 robot with Bluetooth control and a servo arm" /></picture></a>
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-robot-dhtd18a2hn-2025.svg?v=project-motion" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-robot-dhtd18a2hn-2025-light.svg?v=project-motion" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-robot-dhtd18a2hn-2025-light.svg?v=project-motion" alt="Robot DHTD18A2HN — ESP32 robot with Bluetooth control and a servo arm" /></picture></a>
   <a href="https://github.com/TranDangKhoaAutomation/Codex-Plugin-Bridge"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="./profile/work-codex-plugin-bridge.svg" /><source
-    media="(prefers-color-scheme: light)" srcset="./profile/work-codex-plugin-bridge-light.svg" /><img
-    width="412" src="./profile/work-codex-plugin-bridge-light.svg" alt="Codex Plugin Bridge — Connect AI assistants to Windows engineering tools" /></picture></a>
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-codex-plugin-bridge.svg?v=project-motion" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-codex-plugin-bridge-light.svg?v=project-motion" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-codex-plugin-bridge-light.svg?v=project-motion" alt="Codex Plugin Bridge — Connect AI assistants to Windows engineering tools" /></picture></a>
 </p>
 
 `STM32` · `ESP32` · `C/C++` · `FreeRTOS` · `Python` · `Altium Designer` · `KiCad`
