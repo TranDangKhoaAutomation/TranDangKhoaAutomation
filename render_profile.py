@@ -1,15 +1,15 @@
-"""Collect public GitHub data and render cards using my github-readme-stats deployment."""
+"""Build the GitHub profile SVGs from public data in GitHub Actions."""
+from collections import Counter
 from html import escape
 import json
 import os
 from pathlib import Path
 import re
-import urllib.request
 from typing import NamedTuple
+import urllib.request
 from xml.etree import ElementTree as ET
 
 PROFILE = Path(__file__).resolve().parent / "profile"
-RENDERER = "https://github-readme-stats-ten-liard-57.vercel.app/api/profile"
 OWNER = "TranDangKhoaAutomation"
 
 
@@ -21,35 +21,27 @@ class Palette(NamedTuple):
     muted: str
     gold: str
     colors: tuple[str, ...]
+    heading: str
 
 
 THEMES = {
     "": Palette("#101c27", "#2a404f", "#f2f8ff", "#cedeeb", "#aac1d1", "#ffcb77",
-                ("#54dfc3", "#80baff", "#ffc267", "#c1a2ff",
-                 "#ff9185", "#65d4f5", "#f796c5", "#a3d47d")),
+                ("#54dfc3", "#80baff", "#ffc267", "#c1a2ff"), "#58a6ff"),
     "-light": Palette("#f8fafc", "#d5e0e8", "#112b3c", "#344f63", "#496378", "#a95800",
-                      ("#00796e", "#2168c4", "#a75400", "#7850bf",
-                       "#d74847", "#09809b", "#b7387d", "#558228")),
+                      ("#00796e", "#2168c4", "#a75400", "#7850bf"), "#0969da"),
 }
-
-# Colors in the compact language chart returned by /api/profile, in size order.
-CHART_COLORS = ("#65e4c4", "#78baff", "#f4c47c", "#c4a4fd",
-                "#fe9283", "#74daef", "#f796c5", "#a3cc78")
-ET.register_namespace("", "http://www.w3.org/2000/svg")
 
 QUERY = """
 query Profile($owner: String!, $cursor: String) {
   user(login: $owner) {
-    followers { totalCount }
-    pullRequests { totalCount }
-    issues { totalCount }
-    contributionsCollection { totalPullRequestReviewContributions }
+    name
+    contributionsCollection { contributionYears }
     repositories(first: 100, after: $cursor, ownerAffiliations: OWNER, privacy: PUBLIC) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        name isFork stargazerCount
-        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-          edges { size node { name } }
+        name isFork stargazerCount forkCount
+        languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
+          edges { size node { name color } }
         }
       }
     }
@@ -57,128 +49,78 @@ query Profile($owner: String!, $cursor: String) {
 }
 """
 
+CONTRIBUTIONS = """
+query Contributions($owner: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $owner) {
+    contributionsCollection(from: $from, to: $to) {
+      totalRepositoryContributions
+      totalIssueContributions
+      totalCommitContributions
+      totalPullRequestContributions
+      totalPullRequestReviewContributions
+    }
+  }
+}
+"""
 
-def request(url, body=None, *, github=False):
-    headers = {"Accept": "application/json", "User-Agent": "Khoa-Profile"}
-    if github:
-        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
-    if body is not None:
-        headers["Content-Type"] = "application/json"
-        body = json.dumps(body).encode()
-    req = urllib.request.Request(url, data=body, headers=headers)
-    with urllib.request.urlopen(req, timeout=30) as response:
-        return json.load(response)
+
+def github(query, **variables):
+    headers = {"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
+               "Content-Type": "application/json", "User-Agent": "Khoa-Profile"}
+    body = json.dumps({"query": query, "variables": {"owner": OWNER, **variables}})
+    request = urllib.request.Request("https://api.github.com/graphql", body.encode(), headers)
+    with urllib.request.urlopen(request, timeout=30) as response:
+        result = json.load(response)
+    if result.get("errors"):
+        raise ValueError([err["message"] for err in result["errors"]])
+    return result["data"]["user"]
 
 
 def collect():
-    stars, sizes = {}, {}
+    stars, colors = {}, {}
+    sizes = Counter()
+    forks = 0
     cursor = None
     while True:
-        result = request("https://api.github.com/graphql", {
-            "query": QUERY, "variables": {"owner": OWNER, "cursor": cursor}
-        }, github=True)
-        if result.get("errors"):
-            raise ValueError([err["message"] for err in result["errors"]])
-        user = result["data"]["user"]
+        user = github(QUERY, cursor=cursor)
         repos = user["repositories"]
         for repo in repos["nodes"]:
             stars[repo["name"].lower()] = repo["stargazerCount"]
+            forks += repo["forkCount"]
             if not repo["isFork"]:
                 for edge in repo["languages"]["edges"]:
                     name = edge["node"]["name"]
-                    sizes[name] = sizes.get(name, 0) + edge["size"]
+                    sizes[name] += edge["size"]
+                    colors[name] = edge["node"]["color"] or "#8b949e"
         if not repos["pageInfo"]["hasNextPage"]:
             break
         cursor = repos["pageInfo"]["endCursor"]
 
-    commits = request(f"https://api.github.com/search/commits?q=author:{OWNER}&per_page=1",
-                      github=True)
-    if commits.get("incomplete_results") or not commits["total_count"]:
-        raise ValueError("Incomplete commit search")
-    top = sorted(sizes.items(), key=lambda row: (-row[1], row[0]))[:8]
-    return {
-        "commits": commits["total_count"],
+    # As in jstrieb/github-stats, sum GitHub's five contribution types by year.
+    # The workflow's repository token only sees public activity outside this repo.
+    totals = Counter()
+    for year in user["contributionsCollection"]["contributionYears"]:
+        dates = {"from": f"{year}-01-01T00:00:00Z", "to": f"{year}-12-31T23:59:59Z"}
+        totals.update(github(CONTRIBUTIONS, **dates)["contributionsCollection"])
+    metrics = {
+        "name": user["name"] or OWNER,
         "stars": sum(stars.values()),
-        "prs": user["pullRequests"]["totalCount"],
-        "issues": user["issues"]["totalCount"],
-        "reviews": user["contributionsCollection"]["totalPullRequestReviewContributions"],
-        "followers": user["followers"]["totalCount"],
-        "languages": [{"name": name, "size": size} for name, size in top],
-    }, stars
-
-
-def validate(svg, field, expected):
-    root = ET.fromstring(svg)
-    if root.get("viewBox") != "0 0 440 190" or root.tag != "{http://www.w3.org/2000/svg}svg":
-        raise ValueError("Unexpected card size or format")
-    allowed = {"svg", "g", "path", "title", "desc", "style", "rect", "text", "circle", "mask"}
-    for node in root.iter():
-        if node.tag.split("}")[-1] not in allowed or any(
-            attr.lower().startswith("on") or "href" in attr.lower() for attr in node.attrib
-        ):
-            raise ValueError("Unexpected SVG element or attribute")
-    if re.search(r"@import|url\(\s*[^#]|<!DOCTYPE|<\?", svg, re.I):
-        raise ValueError("External SVG resource")
-    nodes = root.findall(f'.//*[@data-testid="{field}"]')
-    if len(nodes) != expected:
-        raise ValueError(f"Missing {field} values")
-    return "\n".join(line.rstrip() for line in svg.strip().splitlines()) + "\n"
-
-
-def align_languages(root, palette):
-    """Balance two legend columns across the 390px bar inside the 440px card."""
-    namespace = "http://www.w3.org/2000/svg"
-    legend = root.find('.//*[@data-testid="lang-items"]')
-    colors = dict(zip(CHART_COLORS, palette.colors))
-    for node in legend.iter():
-        if node.get("fill") in colors:
-            node.set("fill", colors[node.get("fill")])
-    columns = legend.findall("./{*}g/{*}g")
-    if len(columns) != 2:
-        raise ValueError("Unexpected language legend")
-    labels = []
-    for offset, column in zip((0, 210), columns):
-        column.set("transform", f"translate({offset}, 0)")
-        for node in column.findall('.//*[@data-testid="lang-name"]'):
-            name, pct = node.text.strip().rsplit(" ", 1)
-            labels.append(f"{name} {pct}")
-            node.text = name if len(name) <= 13 else name[:12] + "…"
-            part = ET.SubElement(node, f"{{{namespace}}}tspan",
-                                 {"x": "180", "text-anchor": "end", "fill": palette.muted})
-            part.text = pct
-    root.find("{*}title").text = "Languages by code size"
-    root.find("{*}desc").text = ", ".join(labels)
-
-
-def stats_card(svg, palette):
-    root = ET.fromstring(svg)
-    root.set("viewBox", "-4 -4 448 198")
-    root.set("width", "448")
-    root.set("height", "198")
-    bg = root.find('.//*[@data-testid="card-bg"]')
-    bg.attrib.update(fill=palette.background, stroke=palette.border, height="189")
-    accent = palette.colors[0]
-    style = root.find("{*}style")
-    style.text += f"""
-    .header {{ font: 700 21px 'Segoe UI', Arial, sans-serif; fill: {palette.title}; }}
-    .stat, .lang-name {{ font: 400 16px 'Segoe UI', Arial, sans-serif; fill: {palette.body}; }}
-    .stat[data-testid] {{ font-weight: 700; fill: {palette.title}; }}
-    .icon, .rank-text {{ fill: {accent}; }}
-    .rank-circle, .rank-circle-rim {{ stroke: {accent}; }}
-  """
-    if root.find('.//*[@data-testid="lang-items"]') is not None:
-        align_languages(root, palette)
-    else:
-        labels = {"Total Stars Earned:": "Stars earned", "Total Commits:": "Commits",
-                  "Total PRs:": "Pull requests", "Total Issues:": "Issues opened"}
-        for node in root.findall(".//{*}text"):
-            if node.text in labels:
-                node.text = labels[node.text]
-            if node.get("data-testid") in ("stars", "commits", "prs", "issues"):
-                node.set("x", "229")
-                node.set("text-anchor", "end")
-    ET.indent(root)
-    return ET.tostring(root, encoding="unicode") + "\n"
+        "forks": forks,
+        "contributions": sum(totals.values()),
+        "commits": totals["totalCommitContributions"],
+        "prs": totals["totalPullRequestContributions"],
+        "issues": totals["totalIssueContributions"],
+        "repos": len(stars),
+    }
+    if not metrics["commits"] or not sizes.total():
+        raise ValueError("Missing contribution or language data")
+    # Use every language in the denominator, including the tail grouped as Other.
+    languages = [(name, size, colors[name]) for name, size in
+                 sorted(sizes.items(), key=lambda item: (-item[1], item[0]))]
+    if len(languages) > 12:
+        other = sum(size for _, size, _ in languages[11:])
+        languages = languages[:11] + [("Other", other, "#8b949e")]
+    return metrics, languages, stars
 
 
 def text(x, y, value, size, color, weight=400, anchor="start"):
@@ -190,6 +132,96 @@ def write_card(name, svg):
     ET.fromstring(svg)
     with (PROFILE / f"{name}.svg").open("w", encoding="utf-8", newline="\n") as out:
         out.write(svg)
+
+
+# A short entrance on load, with readable static defaults for reduced motion,
+# image previews and clients without animation support.
+MOTION = """
+    @keyframes enter {
+      from { transform: translateX(-82px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes reveal {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .row { animation: enter .85s cubic-bezier(.2,.7,.25,1) both; }
+      .bar { transform-origin: 25px 0; animation: reveal 1.2s ease-in-out both; }
+    }
+"""
+
+# Paths on a 20px grid in the same order as the overview.
+ROWS = (
+    ("stars", "Stars", "M10 1 12.7 6.8 19 7.6 14.4 12 15.6 18 10 15 4.4 18 5.6 12 1 7.6 7.3 6.8Z"),
+    ("forks", "Forks", "M5 6V8Q5 10 7 10H13Q15 10 15 8V6 M10 10V14 "
+     "M3 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M13 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 "
+     "M8 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0"),
+    ("contributions", "All-time contributions", "M1 10h4l3-7 4 14 3-7h4"),
+    ("commits", "Commits", "M1 10H6 M14 10H19 M6 10a4 4 0 1 0 8 0a4 4 0 1 0-8 0"),
+    ("prs", "Pull requests", "M4 6v8 M10 4h4q2 0 2 2v8 M13 1l-3 3 3 3 "
+     "M2 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M2 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0 "
+     "M14 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0"),
+    ("issues", "Issues opened", "M2 10a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M10 9v2 M9 10h2"),
+    ("repos", "Public repositories", "M3 16V4Q3 2 5 2H16V18H5a2 2 0 0 1 0-4h11 M7 5v5"),
+)
+
+
+def stats_card(title, description, heading, body, palette):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="448" height="254"
+     viewBox="-4 -4 448 254" role="img" aria-labelledby="title desc"
+     font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">{escape(title)}</title>
+  <desc id="desc">{escape(description)}</desc>
+  <style>{MOTION}  </style>
+  <rect x=".5" y=".5" width="439" height="245" rx="12" fill="{palette.background}" stroke="{palette.border}"/>
+  {text(25, 37, title, 19, heading, 600)}
+  {body}
+</svg>
+"""
+
+
+def row(index, body):
+    return f'<g class="row" style="animation-delay:{index * 150}ms">{body}</g>'
+
+
+def overview(metrics, palette):
+    title = f"{metrics['name']}’s GitHub Statistics"
+    rows, labels = [], []
+    for i, (key, label, path) in enumerate(ROWS):
+        value = f"{metrics[key]:,}"
+        labels.append(f"{label}: {value}")
+        y = 69 + i * 26
+        icon = (f'<path transform="translate(25 {y-14}) scale(.9)" d="{path}" '
+                f'fill="none" stroke="{palette.muted}" stroke-width="1.8" '
+                'stroke-linejoin="round" stroke-linecap="round"/>')
+        rows.append(row(i, icon + text(55, y, label, 16, palette.body)
+                        + text(414, y, value, 16, palette.title, 600, "end")))
+    return stats_card(title, ", ".join(labels), palette.heading, "\n  ".join(rows), palette)
+
+
+def language_card(languages, palette):
+    total = sum(size for _, size, _ in languages)
+    segments, rows, labels = [], [], []
+    offset = 25
+    for i, (name, size, color) in enumerate(languages):
+        if not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
+            raise ValueError("Invalid language color")
+        width = 390 * size / total
+        pct = f"{size / total:.2%}"
+        labels.append(f"{name} {pct}")
+        segments.append(f'<rect x="{offset:.3f}" y="56" width="{width:.3f}" height="10" fill="{color}"/>')
+        offset += width
+        column, line = divmod(i, 6)
+        x, y = 25 + 210 * column, 95 + 26 * line
+        dot = f'<circle cx="{x+6}" cy="{y-5}" r="5.5" fill="{color}"/>'
+        short = name if len(name) <= 12 else name[:11] + "…"
+        rows.append(row(2 * line + column, dot + text(x+19, y, short, 15, palette.title, 600)
+                        + text(x+180, y, pct, 15, palette.muted, 400, "end")))
+    bar = ('<clipPath id="track"><rect x="25" y="56" width="390" height="10" rx="5"/></clipPath>\n'
+           '  <g clip-path="url(#track)"><g class="bar">' + "".join(segments) + "</g></g>")
+    return stats_card("Languages Used (By File Size)", ", ".join(labels), palette.title,
+                      "\n  ".join([bar, *rows]), palette)
 
 
 PROJECTS = [
@@ -231,20 +263,11 @@ def project_card(title, first, second, stack, icon, stars, palette, accent):
 """
 
 
-def render(metrics, stars):
-    # Only public aggregates go to the renderer. The GitHub token stays on the runner.
-    response = request(RENDERER, metrics)
-    activity = validate(response["activity"], "commits", 1)
-    languages = validate(response["languages"], "lang-name", len(metrics["languages"]))
-    activity_root = ET.fromstring(activity)
-    for key in ("stars", "commits", "prs", "issues"):
-        node = activity_root.find(f'.//*[@data-testid="{key}"]')
-        if node is None or int(node.text.replace(",", "")) != metrics[key]:
-            raise ValueError(f"Unexpected value for {key}")
+def render(metrics, languages, stars):
     names = {"robot-dhtd18a2hn-2025": "robot_dhtd18a2hn_2025"}
     for suffix, palette in THEMES.items():
-        for name, svg in (("activity", activity), ("languages", languages)):
-            write_card(name + suffix, stats_card(svg, palette))
+        write_card("activity" + suffix, overview(metrics, palette))
+        write_card("languages" + suffix, language_card(languages, palette))
         for index, (slug, *info) in enumerate(PROJECTS):
             count = stars[names.get(slug, slug)]
             svg = project_card(*info, str(count), palette, palette.colors[index])

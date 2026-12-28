@@ -14,11 +14,11 @@ I study **Electrical Engineering & Automation** at UNETI. I design PCBs, write f
   <a href="https://github.com/TranDangKhoaAutomation?tab=overview"><picture><source
     media="(prefers-color-scheme: dark)" srcset="./profile/activity.svg" /><source
     media="(prefers-color-scheme: light)" srcset="./profile/activity-light.svg" /><img
-    width="412" src="./profile/activity-light.svg" alt="GitHub activity — commits, stars earned, pull requests and issues opened" /></picture></a>
+    width="412" src="./profile/activity-light.svg" alt="GitHub statistics — stars, forks, all-time contributions, commits, pull requests, issues and public repositories" /></picture></a>
   <a href="https://github.com/TranDangKhoaAutomation?tab=repositories"><picture><source
     media="(prefers-color-scheme: dark)" srcset="./profile/languages.svg" /><source
     media="(prefers-color-scheme: light)" srcset="./profile/languages-light.svg" /><img
-    width="412" src="./profile/languages-light.svg" alt="Most used languages by code size in my public repositories" /></picture></a>
+    width="412" src="./profile/languages-light.svg" alt="Languages by file size in my public, non-fork repositories" /></picture></a>
 </p>
 
 ## Selected projects
@@ -47,4 +47,4 @@ I worked on embedded control for **AGRISORT-AI**. Our team, UNETI 115, won [seco
 
 `STM32` · `ESP32` · `C/C++` · `FreeRTOS` · `Python` · `Altium Designer` · `KiCad`
 
-<sub>Stats and project stars update daily via [GitHub Actions](https://github.com/TranDangKhoaAutomation/TranDangKhoaAutomation/actions/workflows/update-readme-cards.yml).</sub>
+<sub>Stats and project stars update daily via [GitHub Actions](https://github.com/TranDangKhoaAutomation/TranDangKhoaAutomation/actions/workflows/update-readme-cards.yml). Stats layout inspired by [jstrieb/github-stats](https://github.com/jstrieb/github-stats).</sub>
