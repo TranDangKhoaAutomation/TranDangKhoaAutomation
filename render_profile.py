@@ -19,15 +19,14 @@ class Palette(NamedTuple):
     title: str
     body: str
     muted: str
-    gold: str
     colors: tuple[str, ...]
     heading: str
 
 
 THEMES = {
-    "": Palette("#101c27", "#2a404f", "#f2f8ff", "#cedeeb", "#aac1d1", "#ffcb77",
+    "": Palette("#101c27", "#2a404f", "#f2f8ff", "#cedeeb", "#aac1d1",
                 ("#54dfc3", "#80baff", "#ffc267", "#c1a2ff"), "#58a6ff"),
-    "-light": Palette("#f8fafc", "#d5e0e8", "#112b3c", "#344f63", "#496378", "#a95800",
+    "-light": Palette("#f8fafc", "#d5e0e8", "#112b3c", "#344f63", "#496378",
                       ("#00796e", "#2168c4", "#a75400", "#7850bf"), "#0969da"),
 }
 
@@ -151,9 +150,11 @@ MOTION = """
     }
 """
 
+STAR_ICON = "M10 1 12.7 6.8 19 7.6 14.4 12 15.6 18 10 15 4.4 18 5.6 12 1 7.6 7.3 6.8Z"
+
 # Paths on a 20px grid in the same order as the overview.
 ROWS = (
-    ("stars", "Stars", "M10 1 12.7 6.8 19 7.6 14.4 12 15.6 18 10 15 4.4 18 5.6 12 1 7.6 7.3 6.8Z"),
+    ("stars", "Stars", STAR_ICON),
     ("forks", "Forks", "M5 6V8Q5 10 7 10H13Q15 10 15 8V6 M10 10V14 "
      "M3 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M13 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 "
      "M8 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0"),
@@ -167,15 +168,14 @@ ROWS = (
 )
 
 
-def stats_card(title, description, heading, body, palette):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="448" height="254"
-     viewBox="-4 -4 448 254" role="img" aria-labelledby="title desc"
+def profile_card(title, description, body, palette, height):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="448" height="{height}"
+     viewBox="-4 -4 448 {height}" role="img" aria-labelledby="title desc"
      font-family="Segoe UI, Arial, sans-serif">
   <title id="title">{escape(title)}</title>
   <desc id="desc">{escape(description)}</desc>
   <style>{MOTION}  </style>
-  <rect x=".5" y=".5" width="439" height="245" rx="12" fill="{palette.background}" stroke="{palette.border}"/>
-  {text(25, 37, title, 19, heading, 600)}
+  <rect x=".5" y=".5" width="439" height="{height-9}" rx="12" fill="{palette.background}" stroke="{palette.border}"/>
   {body}
 </svg>
 """
@@ -187,7 +187,7 @@ def row(index, body):
 
 def overview(metrics, palette):
     title = f"{metrics['name']}’s GitHub Statistics"
-    rows, labels = [], []
+    rows, labels = [text(25, 37, title, 19, palette.heading, 600)], []
     for i, (key, label, path) in enumerate(ROWS):
         value = f"{metrics[key]:,}"
         labels.append(f"{label}: {value}")
@@ -197,7 +197,7 @@ def overview(metrics, palette):
                 'stroke-linejoin="round" stroke-linecap="round"/>')
         rows.append(row(i, icon + text(55, y, label, 16, palette.body)
                         + text(414, y, value, 16, palette.title, 600, "end")))
-    return stats_card(title, ", ".join(labels), palette.heading, "\n  ".join(rows), palette)
+    return profile_card(title, ", ".join(labels), "\n  ".join(rows), palette, 254)
 
 
 def language_card(languages, palette):
@@ -220,8 +220,10 @@ def language_card(languages, palette):
                         + text(x+180, y, pct, 15, palette.muted, 400, "end")))
     bar = ('<clipPath id="track"><rect x="25" y="56" width="390" height="10" rx="5"/></clipPath>\n'
            '  <g clip-path="url(#track)"><g class="bar">' + "".join(segments) + "</g></g>")
-    return stats_card("Languages Used (By File Size)", ", ".join(labels), palette.title,
-                      "\n  ".join([bar, *rows]), palette)
+    title = "Languages Used (By File Size)"
+    heading = text(25, 37, title, 19, palette.title, 600)
+    body = "\n  ".join([heading, bar, *rows])
+    return profile_card(title, ", ".join(labels), body, palette, 254)
 
 
 PROJECTS = [
@@ -240,27 +242,32 @@ PROJECTS = [
 ]
 
 
-def project_card(title, first, second, stack, icon, stars, palette, accent):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="448" height="174"
-     viewBox="-4 -4 448 174" role="img" aria-labelledby="title desc"
-     font-family="Segoe UI, Arial, sans-serif">
-  <title id="title">{escape(title)}</title>
-  <desc id="desc">{escape(first)} {escape(second)} {escape(stack)}. Stars: {stars}</desc>
-  <rect x=".5" y=".5" width="439" height="165" rx="14" fill="{palette.background}" stroke="{palette.border}"/>
-  <rect x="24" y="19" width="38" height="38" rx="10" fill="{accent}" opacity=".12"/>
-  <g stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="2">
-    <path transform="translate(31 26)" d="{icon}" stroke="{accent}"/>
-    <path transform="translate(397 135)" d="M1 13L14 0M3 0H14V11" stroke="{palette.muted}"/>
-    <path transform="translate({388 - 10 * len(stars)} 29)" d="M9 1 11.5 6.3 17.5 7 13 11 14.2 17 9 14 3.8 17 5 11 .5 7 6.5 6.3Z"
-          stroke="{palette.gold}" stroke-width="1.6" fill="{palette.gold}" fill-opacity=".16"/>
-  </g>
-  {text(76, 45, title, 21, palette.title, 700)}
-  {text(414, 44, stars, 17, palette.body, 600, "end")}
-  {text(25, 84, first, 17, palette.body)}
-  {text(25, 107, second, 17, palette.body)}
-  {text(25, 145, stack, 16, accent, 600)}
-</svg>
-"""
+def project_card(title, first, second, stack, icon, stars, palette, index):
+    count = f"{stars:,}"
+    accent = palette.colors[index]
+    heading = (
+        '<g fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'
+        f'<path transform="translate(25 21) scale(.75)" d="{icon}" stroke="{accent}"/>'
+        f'<path transform="translate({390 - 10 * len(count)} 23) scale(.8)" '
+        f'd="{STAR_ICON}" stroke="{palette.muted}"/></g>'
+        + text(55, 37, title, 19, palette.heading, 600)
+        + text(414, 37, count, 16, palette.title, 600, "end")
+    )
+    description = text(25, 70, first, 16, palette.body) + text(25, 92, second, 16, palette.body)
+    footer = (
+        f'<circle cx="30.5" cy="122" r="5.5" fill="{accent}"/>'
+        + text(44, 127, stack, 15, palette.title, 600)
+        + f'<path d="M402 128l11-11 M404 117h9v9" fill="none" stroke="{palette.muted}" '
+          'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+    body = (
+        '<clipPath id="panel"><rect x="1" y="1" width="438" height="146" rx="11"/></clipPath>\n'
+        '  <g clip-path="url(#panel)">\n    '
+        + "\n    ".join([row(index, heading), row(index + 1, description), row(index + 2, footer)])
+        + "\n  </g>"
+    )
+    summary = f"{first} {second} {stack}. Stars: {count}"
+    return profile_card(title, summary, body, palette, 157)
 
 
 def render(metrics, languages, stars):
@@ -270,7 +277,7 @@ def render(metrics, languages, stars):
         write_card("languages" + suffix, language_card(languages, palette))
         for index, (slug, *info) in enumerate(PROJECTS):
             count = stars[names.get(slug, slug)]
-            svg = project_card(*info, str(count), palette, palette.colors[index])
+            svg = project_card(*info, count, palette, index)
             write_card(f"work-{slug}{suffix}", svg)
 
 
