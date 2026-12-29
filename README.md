@@ -12,13 +12,13 @@ I study **Electrical Engineering & Automation** at UNETI. I design PCBs, write f
 
 <p align="center">
   <a href="https://github.com/TranDangKhoaAutomation?tab=overview"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/activity.svg?v=stats-motion" /><source
-    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/activity-light.svg?v=stats-motion" /><img
-    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/activity-light.svg?v=stats-motion" alt="GitHub statistics — stars, forks, all-time contributions, commits, pull requests, issues and public repositories" /></picture></a>
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/activity.svg?v=stats-overview-v2" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/activity-light.svg?v=stats-overview-v2" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/activity-light.svg?v=stats-overview-v2" alt="GitHub statistics — all-time contributions, public and original repositories, stars, commits, forks, pull requests, issues and followers" /></picture></a>
   <a href="https://github.com/TranDangKhoaAutomation?tab=repositories"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/languages.svg?v=stats-motion" /><source
-    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/languages-light.svg?v=stats-motion" /><img
-    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/languages-light.svg?v=stats-motion" alt="Languages by file size in my public, non-fork repositories" /></picture></a>
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/languages.svg?v=stats-overview-v2" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/languages-light.svg?v=stats-overview-v2" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/languages-light.svg?v=stats-overview-v2" alt="Language count, total source size and language breakdown for public, non-fork repositories" /></picture></a>
 </p>
 
 ## Selected projects
