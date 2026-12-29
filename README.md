@@ -26,22 +26,22 @@ I study **Electrical Engineering & Automation** at UNETI. I design PCBs, write f
 <!-- featured-repositories:start -->
 <p align="center">
   <a href="https://github.com/TranDangKhoaAutomation/Diem-Danh-Hoc-Sinh-RFID"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-1.svg?v=repo-classic-TranDangKhoaAutomation%2FDiem-Danh-Hoc-Sinh-RFID" /><source
-    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-1-light.svg?v=repo-classic-TranDangKhoaAutomation%2FDiem-Danh-Hoc-Sinh-RFID" /><img
-    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-1-light.svg?v=repo-classic-TranDangKhoaAutomation%2FDiem-Danh-Hoc-Sinh-RFID" alt="Diem-Danh-Hoc-Sinh-RFID · Last push · 2026-12-28 · Python · 0 stars · 0 forks" /></picture></a>
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-1.svg?v=repo-readme-TranDangKhoaAutomation%2FDiem-Danh-Hoc-Sinh-RFID" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-1-light.svg?v=repo-readme-TranDangKhoaAutomation%2FDiem-Danh-Hoc-Sinh-RFID" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-1-light.svg?v=repo-readme-TranDangKhoaAutomation%2FDiem-Danh-Hoc-Sinh-RFID" alt="Diem-Danh-Hoc-Sinh-RFID · Dự án gồm ESP32-S3 + RC522 RFID + OLED + microSD + MAX98357A và một tool Windows để setup ban đầu. · Python · 0 stars · 0 forks" /></picture></a>
   <a href="https://github.com/TranDangKhoaAutomation/Nas-For-Xiaomi-AC1200-Openwrt"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-2.svg?v=repo-classic-TranDangKhoaAutomation%2FNas-For-Xiaomi-AC1200-Openwrt" /><source
-    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-2-light.svg?v=repo-classic-TranDangKhoaAutomation%2FNas-For-Xiaomi-AC1200-Openwrt" /><img
-    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-2-light.svg?v=repo-classic-TranDangKhoaAutomation%2FNas-For-Xiaomi-AC1200-Openwrt" alt="Nas-For-Xiaomi-AC1200-Openwrt · Last push · 2026-12-12 · Python · 2 stars · 0 forks" /></picture></a>
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-2.svg?v=repo-readme-TranDangKhoaAutomation%2FNas-For-Xiaomi-AC1200-Openwrt" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-2-light.svg?v=repo-readme-TranDangKhoaAutomation%2FNas-For-Xiaomi-AC1200-Openwrt" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-2-light.svg?v=repo-readme-TranDangKhoaAutomation%2FNas-For-Xiaomi-AC1200-Openwrt" alt="Nas-For-Xiaomi-AC1200-Openwrt · MyNas — NAS trên Xiaomi/OpenWrt · Python · 2 stars · 0 forks" /></picture></a>
   <br />
   <a href="https://github.com/TranDangKhoaAutomation/Ralo-Releases"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-3.svg?v=repo-classic-TranDangKhoaAutomation%2FRalo-Releases" /><source
-    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-3-light.svg?v=repo-classic-TranDangKhoaAutomation%2FRalo-Releases" /><img
-    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-3-light.svg?v=repo-classic-TranDangKhoaAutomation%2FRalo-Releases" alt="Ralo-Releases · Bộ cài Windows và bản cập nhật của Ralo. Mã nguồn được lưu trong kho riêng tư. · 0 stars · 0 forks" /></picture></a>
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-3.svg?v=repo-readme-TranDangKhoaAutomation%2FRalo-Releases" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-3-light.svg?v=repo-readme-TranDangKhoaAutomation%2FRalo-Releases" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-3-light.svg?v=repo-readme-TranDangKhoaAutomation%2FRalo-Releases" alt="Ralo-Releases · Bộ cài Windows và bản cập nhật của Ralo. Mã nguồn được lưu trong kho riêng tư. · 0 stars · 0 forks" /></picture></a>
   <a href="https://github.com/TranDangKhoaAutomation/FaceAutoVN"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-4.svg?v=repo-classic-TranDangKhoaAutomation%2FFaceAutoVN" /><source
-    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-4-light.svg?v=repo-classic-TranDangKhoaAutomation%2FFaceAutoVN" /><img
-    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-4-light.svg?v=repo-classic-TranDangKhoaAutomation%2FFaceAutoVN" alt="FaceAutoVN · FaceAutoVN – Automated Facebook Account, Image Processing &amp; ADB Control Creator · Python · 20 stars · 7 forks" /></picture></a>
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-4.svg?v=repo-readme-TranDangKhoaAutomation%2FFaceAutoVN" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-4-light.svg?v=repo-readme-TranDangKhoaAutomation%2FFaceAutoVN" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-4-light.svg?v=repo-readme-TranDangKhoaAutomation%2FFaceAutoVN" alt="FaceAutoVN · FaceAutoVN – Automated Facebook Account, Image Processing &amp; ADB Control Creator · Python · 20 stars · 7 forks" /></picture></a>
 </p>
 <!-- featured-repositories:end -->
 

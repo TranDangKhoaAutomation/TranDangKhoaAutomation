@@ -1,6 +1,7 @@
 """Build the GitHub profile SVGs from public data in GitHub Actions."""
 from collections import Counter
 from html import escape
+from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path
@@ -8,6 +9,7 @@ import re
 import textwrap
 from typing import NamedTuple
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from xml.etree import ElementTree as ET
@@ -111,6 +113,101 @@ def featured_repositories(pinned, repositories):
                   reverse=True)[:4]
 
 
+class ReadmeBlocks(HTMLParser):
+    """Collect headings and paragraphs from GitHub's rendered README."""
+
+    HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
+    SKIP = {"pre", "table", "details", "blockquote", "ol", "ul", "svg", "script", "style"}
+
+    def __init__(self):
+        super().__init__()
+        self.blocks = []
+        self.skip = []
+        self.tag = None
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self.skip.append(tag)
+        elif not self.skip:
+            if tag == "p" or tag in self.HEADINGS:
+                self.tag, self.parts = tag, []
+            elif tag == "br" and self.tag:
+                self.parts.append(" ")
+
+    def handle_data(self, data):
+        if self.tag and not self.skip:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if self.skip:
+            if tag == self.skip[-1]:
+                self.skip.pop()
+        elif tag == self.tag:
+            value = re.sub(r"https?://\S+", "", "".join(self.parts)).strip()
+            if value:
+                self.blocks.append((tag, " ".join(value.split())))
+            self.tag = None
+
+
+RELEASE_NOTE = re.compile(
+    r"^(?:release notes|changelog|release\b|cập nhật\b|"
+    r"\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}\b|v?\d+\.\d+(?:\.\d+)?\s*[:—–])",
+    re.I,
+)
+INTRO_HEADING = re.compile(
+    r"^(?:\d+\.\s*)?(?:about|introduction|overview|project overview|what is\b|"
+    r"giới thiệu|tổng quan|mục tiêu)(?:\b|$)",
+    re.I,
+)
+
+
+def readme_excerpt(html, repo_name):
+    parsed = ReadmeBlocks()
+    parsed.feed(html)
+    parsed.close()
+    title, preamble, overview = "", [], []
+    section = preamble
+    for tag, value in parsed.blocks:
+        if tag != "p":
+            if tag == "h1" and not title:
+                title = value
+            else:
+                section = overview if INTRO_HEADING.match(value) else None
+        elif section is not None:
+            section.append(value)
+
+    for paragraphs in (overview, preamble):
+        for paragraph in paragraphs:
+            if RELEASE_NOTE.match(paragraph):
+                break
+            if len(paragraph) >= 20 and not paragraph.lower().startswith(("©", "copyright", "license:", "build status:")):
+                return textwrap.shorten(paragraph, width=110, placeholder="…")
+
+    title_key = re.sub(r"[\W_]+", "", title.casefold())
+    repo_key = re.sub(r"[\W_]+", "", repo_name.casefold())
+    if len(title) >= 8 and title_key != repo_key:
+        return textwrap.shorten(title, width=110, placeholder="…")
+    return ""
+
+
+def public_readme_intro(repo):
+    # The public README endpoint also works for pins owned by another account.
+    name = urllib.parse.quote(repo["nameWithOwner"], safe="/")
+    request = urllib.request.Request(
+        f"https://api.github.com/repos/{name}/readme",
+        headers={"Accept": "application/vnd.github.html+json", "User-Agent": "Khoa-Profile"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            html = response.read(262144).decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as error:
+        if error.code in (404, 415):
+            return ""
+        raise
+    return readme_excerpt(html, repo["name"])
+
+
 def collect():
     repositories, colors = [], {}
     sizes = Counter()
@@ -154,6 +251,9 @@ def collect():
         other = sum(size for _, size, _ in languages[11:])
         languages = languages[:11] + [("Other", other, "#8b949e")]
     featured = featured_repositories(user["pinnedItems"]["nodes"], repositories)
+    for repo in featured:
+        if not (repo["description"] or "").strip():
+            repo["readme_intro"] = public_readme_intro(repo)
     return metrics, languages, featured
 
 
@@ -225,7 +325,6 @@ FORK_ICON = ("M5 6V8Q5 10 7 10H13Q15 10 15 8V6 M10 10V14 "
              "M3 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M13 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 "
              "M8 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0")
 REPO_ICON = "M3 16V4Q3 2 5 2H16V18H5a2 2 0 0 1 0-4h11 M7 5v5"
-CLOCK_ICON = "M2 10a8 8 0 1 0 16 0 8 8 0 1 0-16 0 M10 5v5l3 2"
 
 # Paths on a 20px grid in the same order as the overview.
 ROWS = (
@@ -346,8 +445,8 @@ def language_card(languages, palette):
 def repository_summary(repo):
     name = repo["name"]
     description = " ".join((repo["description"] or "").split())
-    if not description and repo["pushedAt"]:
-        description = f"Last push · {repo['pushedAt'][:10]}"
+    if not description:
+        description = repo.get("readme_intro", "")
     language = (repo["primaryLanguage"] or {}).get("name", "")
     stars = repo["stargazerCount"]
     forks = repo["forkCount"]
@@ -373,10 +472,7 @@ def repository_card(repo, theme, index):
     lines = textwrap.wrap(description, width=46, max_lines=2, placeholder="…")
     details = ""
     if lines:
-        if (repo["description"] or "").strip():
-            details = f'<path d="m36 53-7 11h4l-1 6 7-10h-4z" fill="{detail_color}"/>'
-        else:
-            details = icon(CLOCK_ICON, 24, 52, detail_color)
+        details = f'<path d="m36 53-7 11h4l-1 6 7-10h-4z" fill="{detail_color}"/>'
         details += "".join(text(49, 67 + 18 * i, line, 15, palette.body, max_width=365)
                            for i, line in enumerate(lines))
     footer = ""
@@ -417,7 +513,7 @@ def update_featured_section(repositories):
     for index, repo in enumerate(repositories, start=1):
         name, description, language, stars, forks = repository_summary(repo)
         alt = escape(" · ".join(value for value in (name, description, language, stars, forks) if value))
-        version = f"?v=repo-classic-{urllib.parse.quote(repo['nameWithOwner'], safe='')}"
+        version = f"?v=repo-readme-{urllib.parse.quote(repo['nameWithOwner'], safe='')}"
         asset = f"{RAW_PROFILE}work-{index}"
         dark = f"{asset}.svg{version}"
         light = f"{asset}-light.svg{version}"
