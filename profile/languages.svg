@@ -2,7 +2,7 @@
      viewBox="-4 -4 448 254" role="img" aria-labelledby="title desc"
      font-family="Segoe UI, Arial, sans-serif">
   <title id="title">Languages Used (By File Size)</title>
-  <desc id="desc">C 33.17%, Python 25.59%, JavaScript 20.92%, CSS 6.30%, HTML 3.90%, PHP 3.76%, QML 1.76%, SIP 1.58%, Assembly 0.60%, Pascal 0.51%, C++ 0.41%, Other 1.51%</desc>
+  <desc id="desc">C 33.16%, Python 25.59%, JavaScript 20.92%, CSS 6.30%, HTML 3.90%, PHP 3.76%, QML 1.76%, SIP 1.58%, Assembly 0.60%, Pascal 0.51%, C++ 0.41%, Other 1.51%</desc>
   <style>
     @keyframes enter {
       from { transform: translateX(-82px); opacity: 0; }
@@ -36,11 +36,11 @@
     </linearGradient>
   </defs>
   <g clip-path="url(#track)">
-    <g class="bar"><rect x="25.000" y="56" width="129.344" height="10" fill="#555555"/><rect x="154.344" y="56" width="99.787" height="10" fill="#3572A5"/><rect x="254.132" y="56" width="81.587" height="10" fill="#f1e05a"/><rect x="335.719" y="56" width="24.577" height="10" fill="#663399"/><rect x="360.296" y="56" width="15.203" height="10" fill="#e34c26"/><rect x="375.499" y="56" width="14.664" height="10" fill="#4F5D95"/><rect x="390.163" y="56" width="6.866" height="10" fill="#44a51c"/><rect x="397.028" y="56" width="6.149" height="10" fill="#4E8D83"/><rect x="403.178" y="56" width="2.325" height="10" fill="#6E4C13"/><rect x="405.503" y="56" width="2.000" height="10" fill="#E3F171"/><rect x="407.503" y="56" width="1.599" height="10" fill="#f34b7d"/><rect x="409.102" y="56" width="5.898" height="10" fill="#8b949e"/></g>
+    <g class="bar"><rect x="25.000" y="56" width="129.335" height="10" fill="#555555"/><rect x="154.335" y="56" width="99.807" height="10" fill="#3572A5"/><rect x="254.143" y="56" width="81.582" height="10" fill="#f1e05a"/><rect x="335.724" y="56" width="24.575" height="10" fill="#663399"/><rect x="360.300" y="56" width="15.202" height="10" fill="#e34c26"/><rect x="375.502" y="56" width="14.663" height="10" fill="#4F5D95"/><rect x="390.165" y="56" width="6.865" height="10" fill="#44a51c"/><rect x="397.030" y="56" width="6.149" height="10" fill="#4E8D83"/><rect x="403.178" y="56" width="2.325" height="10" fill="#6E4C13"/><rect x="405.503" y="56" width="2.000" height="10" fill="#E3F171"/><rect x="407.503" y="56" width="1.599" height="10" fill="#f34b7d"/><rect x="409.102" y="56" width="5.898" height="10" fill="#8b949e"/></g>
     <g opacity=".48"><rect class="sweep" x="25" y="56" width="115" height="10" fill="url(#highlight)"
           transform="translate(-115 0)" style="animation-delay:1550ms"/></g>
   </g>
-  <g class="row" style="animation-delay:0ms"><circle cx="31" cy="90" r="5.5" fill="#555555"/><text x="44" y="95" fill="#f2f8ff" font-size="15" font-weight="600" text-anchor="start">C</text><text x="205" y="95" fill="#aac1d1" font-size="15" font-weight="400" text-anchor="end">33.17%</text></g>
+  <g class="row" style="animation-delay:0ms"><circle cx="31" cy="90" r="5.5" fill="#555555"/><text x="44" y="95" fill="#f2f8ff" font-size="15" font-weight="600" text-anchor="start">C</text><text x="205" y="95" fill="#aac1d1" font-size="15" font-weight="400" text-anchor="end">33.16%</text></g>
   <g class="row" style="animation-delay:300ms"><circle cx="31" cy="116" r="5.5" fill="#3572A5"/><text x="44" y="121" fill="#f2f8ff" font-size="15" font-weight="600" text-anchor="start">Python</text><text x="205" y="121" fill="#aac1d1" font-size="15" font-weight="400" text-anchor="end">25.59%</text></g>
   <g class="row" style="animation-delay:600ms"><circle cx="31" cy="142" r="5.5" fill="#f1e05a"/><text x="44" y="147" fill="#f2f8ff" font-size="15" font-weight="600" text-anchor="start">JavaScript</text><text x="205" y="147" fill="#aac1d1" font-size="15" font-weight="400" text-anchor="end">20.92%</text></g>
   <g class="row" style="animation-delay:900ms"><circle cx="31" cy="168" r="5.5" fill="#663399"/><text x="44" y="173" fill="#f2f8ff" font-size="15" font-weight="600" text-anchor="start">CSS</text><text x="205" y="173" fill="#aac1d1" font-size="15" font-weight="400" text-anchor="end">6.30%</text></g>
