@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import textwrap
 from typing import NamedTuple
+import unicodedata
 import urllib.parse
 import urllib.request
 from xml.etree import ElementTree as ET
@@ -37,7 +38,6 @@ QUERY = """
 query Profile($owner: String!, $cursor: String) {
   user(login: $owner) {
     name
-    followers { totalCount }
     contributionsCollection { contributionYears }
     pinnedItems(first: 6, types: REPOSITORY) {
       nodes { ...CardRepository }
@@ -136,10 +136,7 @@ def collect():
         "commits": totals["totalCommitContributions"],
         "prs": totals["totalPullRequestContributions"],
         "issues": totals["totalIssueContributions"],
-        "source_repos": sum(not repo["isFork"] for repo in repositories),
-        "followers": user["followers"]["totalCount"],
         "repos": len(repositories),
-        "language_count": len(sizes),
     }
     if not metrics["commits"] or not sizes.total():
         raise ValueError("Missing contribution or language data")
@@ -153,9 +150,20 @@ def collect():
     return metrics, languages, featured
 
 
-def text(x, y, value, size, color, weight=400, anchor="start"):
+def text(x, y, value, size, color, weight=400, anchor="start", *, max_width=None):
+    fit = ""
+    if max_width is not None:
+        width = sum(
+            1 if char in "MWmw@" or unicodedata.east_asian_width(char) in {"W", "F"}
+            else .31 if char in " fijlI1.,:;–'-"
+            else .58 if char.isupper()
+            else .54
+            for char in value
+        ) * size
+        if width > max_width:
+            fit = f' textLength="{max_width}" lengthAdjust="spacingAndGlyphs"'
     return (f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" '
-            f'font-weight="{weight}" text-anchor="{anchor}">{escape(value)}</text>')
+            f'font-weight="{weight}" text-anchor="{anchor}"{fit}>{escape(value)}</text>')
 
 
 def write_card(name, svg):
@@ -195,23 +203,21 @@ STAR_ICON = "M10 1 12.7 6.8 19 7.6 14.4 12 15.6 18 10 15 4.4 18 5.6 12 1 7.6 7.3
 FORK_ICON = ("M5 6V8Q5 10 7 10H13Q15 10 15 8V6 M10 10V14 "
              "M3 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M13 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 "
              "M8 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0")
-ACTIVITY_ICON = "M1 10h4l3-7 4 14 3-7h4"
 REPO_ICON = "M3 16V4Q3 2 5 2H16V18H5a2 2 0 0 1 0-4h11 M7 5v5"
-CODE_ICON = "M6 6l-4 4 4 4 M14 6l4 4-4 4 M12 3 8 17"
 FILES_ICON = "M6 2h6l4 4v11H6z M12 2v5h4 M3 5v14h10"
-CHART_ICON = "M2 2v16h16 M6 14v-4 M11 14V6 M16 14V2"
 CLOCK_ICON = "M2 10a8 8 0 1 0 16 0 8 8 0 1 0-16 0 M10 5v5l3 2"
 
 # Paths on a 20px grid in the same order as the overview.
 ROWS = (
-    ("commits", "Commits", "M1 10H6 M14 10H19 M6 10a4 4 0 1 0 8 0a4 4 0 1 0-8 0"),
+    ("stars", "Stars", STAR_ICON),
     ("forks", "Forks", FORK_ICON),
+    ("contributions", "All-time contributions", "M1 10h4l3-7 4 14 3-7h4"),
+    ("commits", "Commits", "M1 10H6 M14 10H19 M6 10a4 4 0 1 0 8 0a4 4 0 1 0-8 0"),
     ("prs", "Pull requests", "M4 6v8 M10 4h4q2 0 2 2v8 M13 1l-3 3 3 3 "
      "M2 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M2 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0 "
      "M14 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0"),
-    ("issues", "Issues opened", "M2 10a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M10 6v5 M10 14h.01"),
-    ("source_repos", "Original repos", "M3 16V4Q3 2 5 2H16V18H5a2 2 0 0 1 0-4h11 M7 5l-1 2 1 2 M11 5l1 2-1 2"),
-    ("followers", "Followers", "M2 17v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2 M16 12a3 3 0 0 1 2 3v2 M5 6a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M14 3a3 3 0 0 1 0 6"),
+    ("issues", "Issues opened", "M2 10a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M10 9v2 M9 10h2"),
+    ("repos", "Public repositories", "M3 16V4Q3 2 5 2H16V18H5a2 2 0 0 1 0-4h11 M7 5v5"),
 )
 
 
@@ -266,52 +272,26 @@ def icon(path, x, y, color):
             'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
-def stats_heading(title, path, palette):
-    return (f'<rect x="25" y="20" width="32" height="32" rx="8" fill="{palette.heading}" fill-opacity=".12"/>'
-            + icon(path, 31, 26, palette.heading)
-            + text(68, 43, title, 19, palette.title, 600))
-
-
-def summary_tile(x, width, value, label, path, palette):
-    return (f'<rect x="{x}" y="65" width="{width}" height="57" rx="8" '
-            f'fill="{palette.heading}" fill-opacity=".065" stroke="{palette.border}"/>'
-            + icon(path, x + 11, 76, palette.heading)
-            + text(x + 38, 92, value, 22, palette.title, 700)
-            + text(x + 11, 112, label, 13, palette.body, 600))
-
-
 def overview(metrics, palette):
     title = f"{metrics['name']}’s GitHub Statistics"
-    heading = stats_heading(title, CHART_ICON, palette)
-    divider = (f"<defs>\n    {divider_defs(palette.heading, 136, 3)}\n  </defs>\n"
-               f"  {animated_divider(136, 3, 900)}")
-    rows, labels = [heading], []
-    for i, (key, label, path) in enumerate((
-        ("contributions", "Contributions", ACTIVITY_ICON),
-        ("stars", "Stars earned", STAR_ICON),
-        ("repos", "Public repositories", REPO_ICON),
-    )):
-        value = f"{metrics[key]:,}"
-        full_label = "All-time contributions" if key == "contributions" else label
-        labels.append(f"{full_label}: {value}")
-        rows.append(row(i, summary_tile(25 + 132 * i, 126, value, label, path, palette)))
-    rows.append(divider)
-    for y in (190, 234):
-        rows.append(f'<path d="M25 {y}h177 m35 0h178" stroke="{palette.border}"/>')
+    heading = text(25, 37, title, 19, palette.heading, 600)
+    divider = (f"<defs>\n    {divider_defs(palette.heading, 49, 3)}\n  </defs>\n"
+               f"  {animated_divider(49, 3, 900)}")
+    rows, labels = [heading, divider], []
     for i, (key, label, path) in enumerate(ROWS):
         value = f"{metrics[key]:,}"
         labels.append(f"{label}: {value}")
-        line, column = divmod(i, 2)
-        x, y = 25 + 212 * column, 173 + 44 * line
-        rows.append(row(i + 3, icon(path, x, y - 15, palette.heading)
-                        + text(x + 28, y, label, 16, palette.body)
-                        + text(x + 177, y, value, 17, palette.title, 600, "end")))
-    return profile_card(title, ", ".join(labels), "\n  ".join(rows), palette, 290, MOTION + SWEEP_MOTION)
+        y = 69 + i * 26
+        icon = (f'<path transform="translate(25 {y-14}) scale(.9)" d="{path}" '
+                f'fill="none" stroke="{palette.muted}" stroke-width="1.8" '
+                'stroke-linejoin="round" stroke-linecap="round"/>')
+        rows.append(row(i, icon + text(55, y, label, 16, palette.body)
+                        + text(414, y, value, 16, palette.title, 600, "end")))
+    return profile_card(title, ", ".join(labels), "\n  ".join(rows), palette, 254, MOTION + SWEEP_MOTION)
 
 
-def language_card(languages, language_count, palette):
+def language_card(languages, palette):
     total = sum(size for _, size, _ in languages)
-    code_size = f"{total / (1024 * 1024):,.1f} MiB"
     segments, rows, labels = [], [], []
     offset = 25
     for i, (name, size, color) in enumerate(languages):
@@ -320,32 +300,27 @@ def language_card(languages, language_count, palette):
         width = 390 * size / total
         pct = f"{size / total:.2%}"
         labels.append(f"{name} {pct}")
-        segments.append(f'<rect x="{offset:.3f}" y="135" width="{width:.3f}" height="10" fill="{color}"/>')
+        segments.append(f'<rect x="{offset:.3f}" y="56" width="{width:.3f}" height="10" fill="{color}"/>')
         offset += width
         column, line = divmod(i, 6)
-        x, y = 25 + 210 * column, 167 + 20 * line
+        x, y = 25 + 210 * column, 95 + 26 * line
         dot = f'<circle cx="{x+6}" cy="{y-5}" r="5.5" fill="{color}"/>'
         short = name if len(name) <= 12 else name[:11] + "…"
-        rows.append(row(2 * line + column + 2, dot + text(x+19, y, short, 15, palette.title, 600)
+        rows.append(row(2 * line + column, dot + text(x+19, y, short, 15, palette.title, 600)
                         + text(x+180, y, pct, 15, palette.muted, 400, "end")))
     chart = "".join(segments)
     bar = f"""<defs>
-    <clipPath id="track"><rect x="25" y="135" width="390" height="10" rx="5"/></clipPath>
+    <clipPath id="track"><rect x="25" y="56" width="390" height="10" rx="5"/></clipPath>
     {sweep_gradient("#ffffff")}
   </defs>
   <g clip-path="url(#track)">
     <g class="bar">{chart}</g>
-    <g opacity=".48">{sweep_band(135, 10, 1550)}</g>
+    <g opacity=".48">{sweep_band(56, 10, 1550)}</g>
   </g>"""
     title = "Languages Used (By File Size)"
-    heading = stats_heading(title, CODE_ICON, palette)
-    tiles = [
-        row(0, summary_tile(25, 188, f"{language_count:,}", "Languages detected", CODE_ICON, palette)),
-        row(1, summary_tile(227, 188, code_size, "Total source size", FILES_ICON, palette)),
-    ]
-    description = ", ".join([f"{language_count:,} languages", f"{code_size} total source size", *labels])
-    body = "\n  ".join([heading, *tiles, bar, *rows])
-    return profile_card(title, description, body, palette, 290, MOTION + SWEEP_MOTION)
+    heading = text(25, 37, title, 19, palette.title, 600)
+    body = "\n  ".join([heading, bar, *rows])
+    return profile_card(title, ", ".join(labels), body, palette, 254, MOTION + SWEEP_MOTION)
 
 
 def repository_summary(repo):
@@ -368,43 +343,56 @@ def compact_count(value):
     return str(value)
 
 
+def metadata_chip(x, width, body, palette):
+    return (f'<rect x="{x}" y="109" width="{width}" height="25" rx="12.5" '
+            f'fill="{palette.heading}" fill-opacity=".07" stroke="{palette.border}"/>'
+            + body)
+
+
 def repository_card(repo, palette, index):
     name, description, language, stars, forks = repository_summary(repo)
-    title = name if len(name) <= 36 else name[:35] + "…"
-    heading = icon(REPO_ICON, 25, 21, palette.heading) + text(55, 37, title, 19, palette.heading, 600)
+    title = name if len(name) <= 34 else name[:33] + "…"
+    heading = (f'<rect x="25" y="16" width="32" height="32" rx="8" '
+               f'fill="{palette.heading}" fill-opacity=".12"/>'
+               + icon(REPO_ICON, 31, 22, palette.heading)
+               + text(67, 39, title, 19, palette.heading, 700, max_width=346))
     lines = textwrap.wrap(description, width=43, max_lines=2, placeholder="…")
     details = ""
     if lines:
         description_icon = FILES_ICON if (repo["description"] or "").strip() else CLOCK_ICON
-        details = icon(description_icon, 25, 66, palette.muted)
-        details += "".join(text(55, 81 + 21 * i, line, 16, palette.body)
+        details = icon(description_icon, 25, 60, palette.muted)
+        details += "".join(text(53, 75 + 19 * i, line, 16, palette.body, max_width=360)
                            for i, line in enumerate(lines))
     footer = ""
+    x = 25
     if language:
         color = (repo["primaryLanguage"]["color"] or "").lower()
         if not re.fullmatch(r"#[0-9a-f]{6}", color):
             color = palette.heading
         short = language if len(language) <= 16 else language[:15] + "…"
-        footer = f'<circle cx="31" cy="131" r="5.5" fill="{color}" stroke="{palette.muted}" stroke-opacity=".32"/>'
-        footer += text(44, 136, short, 15, palette.body, 600)
-    stars_x = 191 if language else 25
-    fork_x = stars_x + 96
-    footer += (icon(STAR_ICON, stars_x, 121, palette.heading)
-               + text(stars_x + 25, 136, compact_count(repo["stargazerCount"]), 15, palette.body, 600)
-               + icon(FORK_ICON, fork_x, 121, palette.heading)
-               + text(fork_x + 25, 136, compact_count(repo["forkCount"]), 15, palette.body, 600))
+        width = 30 + 9 * len(short)
+        dot = f'<circle cx="{x+13}" cy="121.5" r="4.5" fill="{color}" stroke="{palette.muted}" stroke-opacity=".32"/>'
+        label = text(x + 24, 127, short, 14, palette.body, 600, max_width=width - 29)
+        footer = metadata_chip(x, width, dot + label, palette)
+        x += width + 8
+    for key, path in (("stargazerCount", STAR_ICON), ("forkCount", FORK_ICON)):
+        count = compact_count(repo[key])
+        width = 35 + 9 * len(count)
+        stat = icon(path, x + 7, 112, palette.heading) + text(x + 28, 127, count, 14, palette.body, 600)
+        footer += metadata_chip(x, width, stat, palette)
+        x += width + 8
     rows = "\n    ".join(row(index + i, content)
                         for i, content in enumerate((heading, details, footer)) if content)
     body = f"""<defs>
-    <clipPath id="panel"><rect x="1" y="1" width="438" height="156" rx="11"/></clipPath>
-    {divider_defs(palette.heading, 51, 4)}
+    <clipPath id="panel"><rect x="1" y="1" width="438" height="141" rx="11"/></clipPath>
+    {divider_defs(palette.heading, 52, 2)}
   </defs>
-  {animated_divider(51, 4, index * 190)}
+  {animated_divider(52, 2, index * 190)}
   <g clip-path="url(#panel)">
     {rows}
   </g>"""
     summary = " · ".join(value for value in (description, language, stars, forks) if value)
-    return profile_card(name, summary, body, palette, 167, MOTION + SWEEP_MOTION)
+    return profile_card(name, summary, body, palette, 152, MOTION + SWEEP_MOTION)
 
 
 def update_featured_section(repositories):
@@ -418,7 +406,7 @@ def update_featured_section(repositories):
     for index, repo in enumerate(repositories, start=1):
         name, description, language, stars, forks = repository_summary(repo)
         alt = escape(" · ".join(value for value in (name, description, language, stars, forks) if value))
-        version = f"?v=repo-card-v2-{urllib.parse.quote(repo['nameWithOwner'], safe='')}"
+        version = f"?v=repo-card-v3-{urllib.parse.quote(repo['nameWithOwner'], safe='')}"
         asset = f"{RAW_PROFILE}work-{index}"
         dark = f"{asset}.svg{version}"
         light = f"{asset}-light.svg{version}"
@@ -437,7 +425,7 @@ def update_featured_section(repositories):
 def render(metrics, languages, repositories):
     for suffix, palette in THEMES.items():
         write_card("activity" + suffix, overview(metrics, palette))
-        write_card("languages" + suffix, language_card(languages, metrics["language_count"], palette))
+        write_card("languages" + suffix, language_card(languages, palette))
         for index, repo in enumerate(repositories):
             write_card(f"work-{index + 1}{suffix}", repository_card(repo, palette, index))
     update_featured_section(repositories)

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="448" height="167"
-     viewBox="-4 -4 448 167" role="img" aria-labelledby="title desc"
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="152"
+     viewBox="-4 -4 448 152" role="img" aria-labelledby="title desc"
      font-family="Segoe UI, Arial, sans-serif">
   <title id="title">Ralo-Releases</title>
   <desc id="desc">Bộ cài Windows và bản cập nhật của Ralo. Mã nguồn được lưu trong kho riêng tư. · 0 stars · 0 forks</desc>
@@ -25,10 +25,10 @@
       .sweep { animation: sweep 4.2s linear infinite; }
     }
   </style>
-  <rect x=".5" y=".5" width="439" height="158" rx="12" fill="#101c27" stroke="#2a404f"/>
+  <rect x=".5" y=".5" width="439" height="143" rx="12" fill="#101c27" stroke="#2a404f"/>
   <defs>
-    <clipPath id="panel"><rect x="1" y="1" width="438" height="156" rx="11"/></clipPath>
-    <clipPath id="divider"><rect x="25" y="51" width="390" height="4" rx="2"/></clipPath>
+    <clipPath id="panel"><rect x="1" y="1" width="438" height="141" rx="11"/></clipPath>
+    <clipPath id="divider"><rect x="25" y="52" width="390" height="2" rx="1"/></clipPath>
     <linearGradient id="track">
       <stop stop-color="#58a6ff" stop-opacity=".75"/>
       <stop offset="1" stop-color="#58a6ff" stop-opacity=".20"/>
@@ -40,13 +40,13 @@
     </linearGradient>
   </defs>
   <g clip-path="url(#divider)">
-    <rect x="25" y="51" width="390" height="4" fill="url(#track)"/>
-    <rect class="sweep" x="25" y="51" width="115" height="4" fill="url(#highlight)"
+    <rect x="25" y="52" width="390" height="2" fill="url(#track)"/>
+    <rect class="sweep" x="25" y="52" width="115" height="2" fill="url(#highlight)"
           transform="translate(-115 0)" style="animation-delay:380ms"/>
   </g>
   <g clip-path="url(#panel)">
-    <g class="row" style="animation-delay:300ms"><path d="M3 16V4Q3 2 5 2H16V18H5a2 2 0 0 1 0-4h11 M7 5v5" transform="translate(25 21)" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="55" y="37" fill="#58a6ff" font-size="19" font-weight="600" text-anchor="start">Ralo-Releases</text></g>
-    <g class="row" style="animation-delay:450ms"><path d="M6 2h6l4 4v11H6z M12 2v5h4 M3 5v14h10" transform="translate(25 66)" fill="none" stroke="#aac1d1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="55" y="81" fill="#cedeeb" font-size="16" font-weight="400" text-anchor="start">Bộ cài Windows và bản cập nhật của Ralo. Mã</text><text x="55" y="102" fill="#cedeeb" font-size="16" font-weight="400" text-anchor="start">nguồn được lưu trong kho riêng tư.</text></g>
-    <g class="row" style="animation-delay:600ms"><path d="M10 1 12.7 6.8 19 7.6 14.4 12 15.6 18 10 15 4.4 18 5.6 12 1 7.6 7.3 6.8Z" transform="translate(25 121)" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="50" y="136" fill="#cedeeb" font-size="15" font-weight="600" text-anchor="start">0</text><path d="M5 6V8Q5 10 7 10H13Q15 10 15 8V6 M10 10V14 M3 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M13 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M8 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0" transform="translate(121 121)" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="146" y="136" fill="#cedeeb" font-size="15" font-weight="600" text-anchor="start">0</text></g>
+    <g class="row" style="animation-delay:300ms"><rect x="25" y="16" width="32" height="32" rx="8" fill="#58a6ff" fill-opacity=".12"/><path d="M3 16V4Q3 2 5 2H16V18H5a2 2 0 0 1 0-4h11 M7 5v5" transform="translate(31 22)" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="67" y="39" fill="#58a6ff" font-size="19" font-weight="700" text-anchor="start">Ralo-Releases</text></g>
+    <g class="row" style="animation-delay:450ms"><path d="M6 2h6l4 4v11H6z M12 2v5h4 M3 5v14h10" transform="translate(25 60)" fill="none" stroke="#aac1d1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="53" y="75" fill="#cedeeb" font-size="16" font-weight="400" text-anchor="start">Bộ cài Windows và bản cập nhật của Ralo. Mã</text><text x="53" y="94" fill="#cedeeb" font-size="16" font-weight="400" text-anchor="start">nguồn được lưu trong kho riêng tư.</text></g>
+    <g class="row" style="animation-delay:600ms"><rect x="25" y="109" width="44" height="25" rx="12.5" fill="#58a6ff" fill-opacity=".07" stroke="#2a404f"/><path d="M10 1 12.7 6.8 19 7.6 14.4 12 15.6 18 10 15 4.4 18 5.6 12 1 7.6 7.3 6.8Z" transform="translate(32 112)" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="53" y="127" fill="#cedeeb" font-size="14" font-weight="600" text-anchor="start">0</text><rect x="77" y="109" width="44" height="25" rx="12.5" fill="#58a6ff" fill-opacity=".07" stroke="#2a404f"/><path d="M5 6V8Q5 10 7 10H13Q15 10 15 8V6 M10 10V14 M3 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M13 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M8 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0" transform="translate(84 112)" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="105" y="127" fill="#cedeeb" font-size="14" font-weight="600" text-anchor="start">0</text></g>
   </g>
 </svg>
