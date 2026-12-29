@@ -46,7 +46,6 @@ query Profile($owner: String!, $cursor: String) {
       pageInfo { hasNextPage endCursor }
       nodes {
         ...CardRepository
-        forkCount
         languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name color } }
         }
@@ -55,8 +54,8 @@ query Profile($owner: String!, $cursor: String) {
   }
 }
 fragment CardRepository on Repository {
-  name nameWithOwner url description stargazerCount isPrivate isFork isArchived isEmpty pushedAt
-  primaryLanguage { name }
+  name nameWithOwner url description stargazerCount forkCount isPrivate isFork isArchived isEmpty pushedAt
+  primaryLanguage { name color }
 }
 """
 
@@ -193,18 +192,20 @@ SWEEP_MOTION = """
 """
 
 STAR_ICON = "M10 1 12.7 6.8 19 7.6 14.4 12 15.6 18 10 15 4.4 18 5.6 12 1 7.6 7.3 6.8Z"
+FORK_ICON = ("M5 6V8Q5 10 7 10H13Q15 10 15 8V6 M10 10V14 "
+             "M3 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M13 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 "
+             "M8 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0")
 ACTIVITY_ICON = "M1 10h4l3-7 4 14 3-7h4"
 REPO_ICON = "M3 16V4Q3 2 5 2H16V18H5a2 2 0 0 1 0-4h11 M7 5v5"
 CODE_ICON = "M6 6l-4 4 4 4 M14 6l4 4-4 4 M12 3 8 17"
 FILES_ICON = "M6 2h6l4 4v11H6z M12 2v5h4 M3 5v14h10"
 CHART_ICON = "M2 2v16h16 M6 14v-4 M11 14V6 M16 14V2"
+CLOCK_ICON = "M2 10a8 8 0 1 0 16 0 8 8 0 1 0-16 0 M10 5v5l3 2"
 
 # Paths on a 20px grid in the same order as the overview.
 ROWS = (
     ("commits", "Commits", "M1 10H6 M14 10H19 M6 10a4 4 0 1 0 8 0a4 4 0 1 0-8 0"),
-    ("forks", "Forks", "M5 6V8Q5 10 7 10H13Q15 10 15 8V6 M10 10V14 "
-     "M3 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M13 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 "
-     "M8 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0"),
+    ("forks", "Forks", FORK_ICON),
     ("prs", "Pull requests", "M4 6v8 M10 4h4q2 0 2 2v8 M13 1l-3 3 3 3 "
      "M2 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M2 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0 "
      "M14 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0"),
@@ -350,23 +351,50 @@ def language_card(languages, language_count, palette):
 def repository_summary(repo):
     name = repo["name"]
     description = " ".join((repo["description"] or "").split())
+    if not description and repo["pushedAt"]:
+        description = f"Last push · {repo['pushedAt'][:10]}"
     language = (repo["primaryLanguage"] or {}).get("name", "")
     stars = repo["stargazerCount"]
-    count = f"{stars:,} {'star' if stars == 1 else 'stars'}"
-    return name, description, language, count
+    forks = repo["forkCount"]
+    star_count = f"{stars:,} {'star' if stars == 1 else 'stars'}"
+    fork_count = f"{forks:,} {'fork' if forks == 1 else 'forks'}"
+    return name, description, language, star_count, fork_count
+
+
+def compact_count(value):
+    for scale, suffix in ((1_000_000, "m"), (1_000, "k")):
+        if value >= scale:
+            return f"{value / scale:.1f}".removesuffix(".0") + suffix
+    return str(value)
 
 
 def repository_card(repo, palette, index):
-    name, description, language, count = repository_summary(repo)
-    title = name if len(name) <= 30 else name[:29] + "…"
-    heading = (text(25, 37, title, 19, palette.heading, 600)
-               + text(414, 37, count, 15, palette.muted, 600, "end"))
-    lines = textwrap.wrap(description, width=45, max_lines=2, placeholder="…")
-    details = "".join(text(25, 79 + 22 * i, line, 16, palette.body)
-                      for i, line in enumerate(lines))
-    language_label = text(25, 136, language, 15, palette.title, 600) if language else ""
+    name, description, language, stars, forks = repository_summary(repo)
+    title = name if len(name) <= 36 else name[:35] + "…"
+    heading = icon(REPO_ICON, 25, 21, palette.heading) + text(55, 37, title, 19, palette.heading, 600)
+    lines = textwrap.wrap(description, width=43, max_lines=2, placeholder="…")
+    details = ""
+    if lines:
+        description_icon = FILES_ICON if (repo["description"] or "").strip() else CLOCK_ICON
+        details = icon(description_icon, 25, 66, palette.muted)
+        details += "".join(text(55, 81 + 21 * i, line, 16, palette.body)
+                           for i, line in enumerate(lines))
+    footer = ""
+    if language:
+        color = (repo["primaryLanguage"]["color"] or "").lower()
+        if not re.fullmatch(r"#[0-9a-f]{6}", color):
+            color = palette.heading
+        short = language if len(language) <= 16 else language[:15] + "…"
+        footer = f'<circle cx="31" cy="131" r="5.5" fill="{color}" stroke="{palette.muted}" stroke-opacity=".32"/>'
+        footer += text(44, 136, short, 15, palette.body, 600)
+    stars_x = 191 if language else 25
+    fork_x = stars_x + 96
+    footer += (icon(STAR_ICON, stars_x, 121, palette.heading)
+               + text(stars_x + 25, 136, compact_count(repo["stargazerCount"]), 15, palette.body, 600)
+               + icon(FORK_ICON, fork_x, 121, palette.heading)
+               + text(fork_x + 25, 136, compact_count(repo["forkCount"]), 15, palette.body, 600))
     rows = "\n    ".join(row(index + i, content)
-                        for i, content in enumerate((heading, details, language_label)) if content)
+                        for i, content in enumerate((heading, details, footer)) if content)
     body = f"""<defs>
     <clipPath id="panel"><rect x="1" y="1" width="438" height="156" rx="11"/></clipPath>
     {divider_defs(palette.heading, 51, 4)}
@@ -375,7 +403,7 @@ def repository_card(repo, palette, index):
   <g clip-path="url(#panel)">
     {rows}
   </g>"""
-    summary = " · ".join(value for value in (description, language, count) if value)
+    summary = " · ".join(value for value in (description, language, stars, forks) if value)
     return profile_card(name, summary, body, palette, 167, MOTION + SWEEP_MOTION)
 
 
@@ -388,9 +416,9 @@ def update_featured_section(repositories):
 
     images = ['<p align="center">'] if repositories else []
     for index, repo in enumerate(repositories, start=1):
-        name, description, language, count = repository_summary(repo)
-        alt = escape(" · ".join(value for value in (name, description, language, count) if value))
-        version = f"?v=repo-{urllib.parse.quote(repo['nameWithOwner'], safe='')}"
+        name, description, language, stars, forks = repository_summary(repo)
+        alt = escape(" · ".join(value for value in (name, description, language, stars, forks) if value))
+        version = f"?v=repo-card-v2-{urllib.parse.quote(repo['nameWithOwner'], safe='')}"
         asset = f"{RAW_PROFILE}work-{index}"
         dark = f"{asset}.svg{version}"
         light = f"{asset}-light.svg{version}"

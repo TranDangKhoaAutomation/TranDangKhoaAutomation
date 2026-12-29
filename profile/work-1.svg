@@ -2,7 +2,7 @@
      viewBox="-4 -4 448 167" role="img" aria-labelledby="title desc"
      font-family="Segoe UI, Arial, sans-serif">
   <title id="title">Diem-Danh-Hoc-Sinh-RFID</title>
-  <desc id="desc">Python · 0 stars</desc>
+  <desc id="desc">Last push · 2026-12-28 · Python · 0 stars · 0 forks</desc>
   <style>
     @keyframes enter {
       from { transform: translateX(-82px); opacity: 0; }
@@ -45,7 +45,8 @@
           transform="translate(-115 0)" style="animation-delay:0ms"/>
   </g>
   <g clip-path="url(#panel)">
-    <g class="row" style="animation-delay:0ms"><text x="25" y="37" fill="#58a6ff" font-size="19" font-weight="600" text-anchor="start">Diem-Danh-Hoc-Sinh-RFID</text><text x="414" y="37" fill="#aac1d1" font-size="15" font-weight="600" text-anchor="end">0 stars</text></g>
-    <g class="row" style="animation-delay:300ms"><text x="25" y="136" fill="#f2f8ff" font-size="15" font-weight="600" text-anchor="start">Python</text></g>
+    <g class="row" style="animation-delay:0ms"><path d="M3 16V4Q3 2 5 2H16V18H5a2 2 0 0 1 0-4h11 M7 5v5" transform="translate(25 21)" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="55" y="37" fill="#58a6ff" font-size="19" font-weight="600" text-anchor="start">Diem-Danh-Hoc-Sinh-RFID</text></g>
+    <g class="row" style="animation-delay:150ms"><path d="M2 10a8 8 0 1 0 16 0 8 8 0 1 0-16 0 M10 5v5l3 2" transform="translate(25 66)" fill="none" stroke="#aac1d1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="55" y="81" fill="#cedeeb" font-size="16" font-weight="400" text-anchor="start">Last push · 2026-12-28</text></g>
+    <g class="row" style="animation-delay:300ms"><circle cx="31" cy="131" r="5.5" fill="#3572a5" stroke="#aac1d1" stroke-opacity=".32"/><text x="44" y="136" fill="#cedeeb" font-size="15" font-weight="600" text-anchor="start">Python</text><path d="M10 1 12.7 6.8 19 7.6 14.4 12 15.6 18 10 15 4.4 18 5.6 12 1 7.6 7.3 6.8Z" transform="translate(191 121)" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="216" y="136" fill="#cedeeb" font-size="15" font-weight="600" text-anchor="start">0</text><path d="M5 6V8Q5 10 7 10H13Q15 10 15 8V6 M10 10V14 M3 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M13 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M8 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0" transform="translate(287 121)" fill="none" stroke="#58a6ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="312" y="136" fill="#cedeeb" font-size="15" font-weight="600" text-anchor="start">0</text></g>
   </g>
 </svg>
