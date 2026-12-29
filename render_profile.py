@@ -5,12 +5,18 @@ import json
 import os
 from pathlib import Path
 import re
+import textwrap
 from typing import NamedTuple
+import urllib.parse
 import urllib.request
 from xml.etree import ElementTree as ET
 
 PROFILE = Path(__file__).resolve().parent / "profile"
 OWNER = "TranDangKhoaAutomation"
+README = PROFILE.parent / "README.md"
+RAW_PROFILE = f"https://raw.githubusercontent.com/{OWNER}/{OWNER}/main/profile/"
+PROJECTS_START = "<!-- featured-repositories:start -->"
+PROJECTS_END = "<!-- featured-repositories:end -->"
 
 
 class Palette(NamedTuple):
@@ -19,15 +25,12 @@ class Palette(NamedTuple):
     title: str
     body: str
     muted: str
-    colors: tuple[str, ...]
     heading: str
 
 
 THEMES = {
-    "": Palette("#101c27", "#2a404f", "#f2f8ff", "#cedeeb", "#aac1d1",
-                ("#54dfc3", "#80baff", "#ffc267", "#c1a2ff"), "#58a6ff"),
-    "-light": Palette("#f8fafc", "#d5e0e8", "#112b3c", "#344f63", "#496378",
-                      ("#00796e", "#2168c4", "#a75400", "#7850bf"), "#0969da"),
+    "": Palette("#101c27", "#2a404f", "#f2f8ff", "#cedeeb", "#aac1d1", "#58a6ff"),
+    "-light": Palette("#f8fafc", "#d5e0e8", "#112b3c", "#344f63", "#496378", "#0969da"),
 }
 
 QUERY = """
@@ -35,16 +38,24 @@ query Profile($owner: String!, $cursor: String) {
   user(login: $owner) {
     name
     contributionsCollection { contributionYears }
+    pinnedItems(first: 6, types: REPOSITORY) {
+      nodes { ...CardRepository }
+    }
     repositories(first: 100, after: $cursor, ownerAffiliations: OWNER, privacy: PUBLIC) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        name isFork stargazerCount forkCount
+        ...CardRepository
+        forkCount
         languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name color } }
         }
       }
     }
   }
+}
+fragment CardRepository on Repository {
+  name nameWithOwner url description stargazerCount isPrivate isFork isArchived isEmpty pushedAt
+  primaryLanguage { name }
 }
 """
 
@@ -75,17 +86,33 @@ def github(query, **variables):
     return result["data"]["user"]
 
 
+def featured_repositories(pinned, repositories):
+    profile_repo = f"{OWNER}/{OWNER}".lower()
+    public_pins = [
+        repo for repo in pinned
+        if repo and not repo["isPrivate"] and repo["nameWithOwner"].lower() != profile_repo
+    ]
+    if public_pins:
+        return public_pins
+
+    recent = [
+        repo for repo in repositories
+        if not (repo["isPrivate"] or repo["isFork"] or repo["isArchived"] or repo["isEmpty"])
+        and repo["nameWithOwner"].lower() != profile_repo
+    ]
+    return sorted(recent, key=lambda repo: (repo["pushedAt"] or "", repo["nameWithOwner"]),
+                  reverse=True)[:4]
+
+
 def collect():
-    stars, colors = {}, {}
+    repositories, colors = [], {}
     sizes = Counter()
-    forks = 0
     cursor = None
     while True:
         user = github(QUERY, cursor=cursor)
         repos = user["repositories"]
+        repositories.extend(repos["nodes"])
         for repo in repos["nodes"]:
-            stars[repo["name"].lower()] = repo["stargazerCount"]
-            forks += repo["forkCount"]
             if not repo["isFork"]:
                 for edge in repo["languages"]["edges"]:
                     name = edge["node"]["name"]
@@ -103,13 +130,13 @@ def collect():
         totals.update(github(CONTRIBUTIONS, **dates)["contributionsCollection"])
     metrics = {
         "name": user["name"] or OWNER,
-        "stars": sum(stars.values()),
-        "forks": forks,
+        "stars": sum(repo["stargazerCount"] for repo in repositories),
+        "forks": sum(repo["forkCount"] for repo in repositories),
         "contributions": sum(totals.values()),
         "commits": totals["totalCommitContributions"],
         "prs": totals["totalPullRequestContributions"],
         "issues": totals["totalIssueContributions"],
-        "repos": len(stars),
+        "repos": len(repositories),
     }
     if not metrics["commits"] or not sizes.total():
         raise ValueError("Missing contribution or language data")
@@ -119,7 +146,8 @@ def collect():
     if len(languages) > 12:
         other = sum(size for _, size, _ in languages[11:])
         languages = languages[:11] + [("Other", other, "#8b949e")]
-    return metrics, languages, stars
+    featured = featured_repositories(user["pinnedItems"]["nodes"], repositories)
+    return metrics, languages, featured
 
 
 def text(x, y, value, size, color, weight=400, anchor="start"):
@@ -150,7 +178,7 @@ MOTION = """
     }
 """
 
-PROJECT_MOTION = """
+SWEEP_MOTION = """
     @keyframes sweep {
       0% { transform: translateX(-115px); }
       72%, 100% { transform: translateX(390px); }
@@ -195,9 +223,41 @@ def row(index, body):
     return f'<g class="row" style="animation-delay:{index * 150}ms">{body}</g>'
 
 
+def sweep_gradient(color):
+    return f"""<linearGradient id="highlight">
+      <stop stop-color="{color}" stop-opacity="0"/>
+      <stop offset=".55" stop-color="{color}"/>
+      <stop offset="1" stop-color="{color}" stop-opacity="0"/>
+    </linearGradient>"""
+
+
+def sweep_band(y, height, delay):
+    return f"""<rect class="sweep" x="25" y="{y}" width="115" height="{height}" fill="url(#highlight)"
+          transform="translate(-115 0)" style="animation-delay:{delay}ms"/>"""
+
+
+def divider_defs(color, y, height):
+    return f"""<clipPath id="divider"><rect x="25" y="{y}" width="390" height="{height}" rx="{height / 2:g}"/></clipPath>
+    <linearGradient id="track">
+      <stop stop-color="{color}" stop-opacity=".75"/>
+      <stop offset="1" stop-color="{color}" stop-opacity=".20"/>
+    </linearGradient>
+    {sweep_gradient(color)}"""
+
+
+def animated_divider(y, height, delay):
+    return f"""<g clip-path="url(#divider)">
+    <rect x="25" y="{y}" width="390" height="{height}" fill="url(#track)"/>
+    {sweep_band(y, height, delay)}
+  </g>"""
+
+
 def overview(metrics, palette):
     title = f"{metrics['name']}’s GitHub Statistics"
-    rows, labels = [text(25, 37, title, 19, palette.heading, 600)], []
+    heading = text(25, 37, title, 19, palette.heading, 600)
+    divider = (f"<defs>\n    {divider_defs(palette.heading, 49, 3)}\n  </defs>\n"
+               f"  {animated_divider(49, 3, 900)}")
+    rows, labels = [heading, divider], []
     for i, (key, label, path) in enumerate(ROWS):
         value = f"{metrics[key]:,}"
         labels.append(f"{label}: {value}")
@@ -207,7 +267,7 @@ def overview(metrics, palette):
                 'stroke-linejoin="round" stroke-linecap="round"/>')
         rows.append(row(i, icon + text(55, y, label, 16, palette.body)
                         + text(414, y, value, 16, palette.title, 600, "end")))
-    return profile_card(title, ", ".join(labels), "\n  ".join(rows), palette, 254)
+    return profile_card(title, ", ".join(labels), "\n  ".join(rows), palette, 254, MOTION + SWEEP_MOTION)
 
 
 def language_card(languages, palette):
@@ -228,84 +288,87 @@ def language_card(languages, palette):
         short = name if len(name) <= 12 else name[:11] + "…"
         rows.append(row(2 * line + column, dot + text(x+19, y, short, 15, palette.title, 600)
                         + text(x+180, y, pct, 15, palette.muted, 400, "end")))
-    bar = ('<clipPath id="track"><rect x="25" y="56" width="390" height="10" rx="5"/></clipPath>\n'
-           '  <g clip-path="url(#track)"><g class="bar">' + "".join(segments) + "</g></g>")
+    chart = "".join(segments)
+    bar = f"""<defs>
+    <clipPath id="track"><rect x="25" y="56" width="390" height="10" rx="5"/></clipPath>
+    {sweep_gradient("#ffffff")}
+  </defs>
+  <g clip-path="url(#track)">
+    <g class="bar">{chart}</g>
+    <g opacity=".48">{sweep_band(56, 10, 1550)}</g>
+  </g>"""
     title = "Languages Used (By File Size)"
     heading = text(25, 37, title, 19, palette.title, 600)
     body = "\n  ".join([heading, bar, *rows])
-    return profile_card(title, ", ".join(labels), body, palette, 254)
+    return profile_card(title, ", ".join(labels), body, palette, 254, MOTION + SWEEP_MOTION)
 
 
-PROJECTS = [
-    ("agrisort-ai", "AGRISORT-AI", "Embedded control for a produce sorter",
-     "with QR codes for traceability.", "Automation  ·  UNETI 115",
-     "M4 21L15 10 M6 19C-1 4 14 7 20 3C21 16 16 21 6 19Z"),
-    ("motor-control-deck", "Motor Control Deck", "Test up to four motors from a PC over",
-     "USB CDC or UART.", "STM32  ·  Python",
-     "M3.5 18a10 10 0 1 1 17 0H3.5Z M12 14l5-6 M5 12h1 M12 5v1 M18 12h1"),
-    ("robot-dhtd18a2hn-2025", "Robot DHTD18A2HN", "A Bluetooth-controlled robot with a",
-     "servo arm for a student robotics event.", "ESP32  ·  Robotics",
-     "M4 10q0-3 3-3h10q3 0 3 3v7q0 3-3 3H7q-3 0-3-3Z M12 7V3h-2 M9 12v2 M15 12v2 M2 12v3 M22 12v3"),
-    ("codex-plugin-bridge", "Codex Plugin Bridge", "Connect AI assistants to engineering",
-     "tools on Windows with scoped access.", "MCP  ·  Windows",
-     "M9 8l-5 4 5 4 M15 8l5 4-5 4 M14 4l-4 16"),
-]
+def repository_summary(repo):
+    name = repo["name"]
+    description = " ".join((repo["description"] or "").split())
+    language = (repo["primaryLanguage"] or {}).get("name", "")
+    stars = repo["stargazerCount"]
+    count = f"{stars:,} {'star' if stars == 1 else 'stars'}"
+    return name, description, language, count
 
 
-def project_card(title, first, second, stack, icon, stars, palette, index):
-    count = f"{stars:,}"
-    accent = palette.colors[index]
-    heading = (
-        '<g fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'
-        f'<path transform="translate(25 21) scale(.75)" d="{icon}" stroke="{accent}"/>'
-        f'<path transform="translate({390 - 10 * len(count)} 23) scale(.8)" '
-        f'd="{STAR_ICON}" stroke="{palette.muted}"/></g>'
-        + text(55, 37, title, 19, palette.heading, 600)
-        + text(414, 37, count, 16, palette.title, 600, "end")
-    )
-    description = text(25, 79, first, 16, palette.body) + text(25, 101, second, 16, palette.body)
-    footer = (
-        f'<circle cx="30.5" cy="131" r="5.5" fill="{accent}"/>'
-        + text(44, 136, stack, 15, palette.title, 600)
-        + f'<path d="M402 137l11-11 M404 126h9v9" fill="none" stroke="{palette.muted}" '
-          'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
-    )
+def repository_card(repo, palette, index):
+    name, description, language, count = repository_summary(repo)
+    title = name if len(name) <= 30 else name[:29] + "…"
+    heading = (text(25, 37, title, 19, palette.heading, 600)
+               + text(414, 37, count, 15, palette.muted, 600, "end"))
+    lines = textwrap.wrap(description, width=45, max_lines=2, placeholder="…")
+    details = "".join(text(25, 79 + 22 * i, line, 16, palette.body)
+                      for i, line in enumerate(lines))
+    language_label = text(25, 136, language, 15, palette.title, 600) if language else ""
+    rows = "\n    ".join(row(index + i, content)
+                        for i, content in enumerate((heading, details, language_label)) if content)
     body = f"""<defs>
     <clipPath id="panel"><rect x="1" y="1" width="438" height="156" rx="11"/></clipPath>
-    <clipPath id="divider"><rect x="25" y="51" width="390" height="4" rx="2"/></clipPath>
-    <linearGradient id="track">
-      <stop stop-color="{accent}" stop-opacity=".75"/>
-      <stop offset="1" stop-color="{accent}" stop-opacity=".20"/>
-    </linearGradient>
-    <linearGradient id="highlight">
-      <stop stop-color="{accent}" stop-opacity="0"/>
-      <stop offset=".55" stop-color="{accent}"/>
-      <stop offset="1" stop-color="{accent}" stop-opacity="0"/>
-    </linearGradient>
+    {divider_defs(palette.heading, 51, 4)}
   </defs>
-  <g clip-path="url(#divider)">
-    <rect x="25" y="51" width="390" height="4" fill="url(#track)"/>
-    <rect class="sweep" x="25" y="51" width="115" height="4" fill="url(#highlight)"
-          transform="translate(-115 0)" style="animation-delay:{index * 190}ms"/>
-  </g>
+  {animated_divider(51, 4, index * 190)}
   <g clip-path="url(#panel)">
-    {row(index, heading)}
-    {row(index + 1, description)}
-    {row(index + 2, footer)}
+    {rows}
   </g>"""
-    summary = f"{first} {second} {stack}. Stars: {count}"
-    return profile_card(title, summary, body, palette, 167, MOTION + PROJECT_MOTION)
+    summary = " · ".join(value for value in (description, language, count) if value)
+    return profile_card(name, summary, body, palette, 167, MOTION + SWEEP_MOTION)
 
 
-def render(metrics, languages, stars):
-    names = {"robot-dhtd18a2hn-2025": "robot_dhtd18a2hn_2025"}
+def update_featured_section(repositories):
+    readme = README.read_text(encoding="utf-8")
+    before, start, rest = readme.partition(PROJECTS_START)
+    if not start or rest.count(PROJECTS_START) or rest.count(PROJECTS_END) != 1:
+        raise ValueError("Expected one featured repository section in README.md")
+    _, end, after = rest.partition(PROJECTS_END)
+
+    images = ['<p align="center">'] if repositories else []
+    for index, repo in enumerate(repositories, start=1):
+        name, description, language, count = repository_summary(repo)
+        alt = escape(" · ".join(value for value in (name, description, language, count) if value))
+        version = f"?v=repo-{urllib.parse.quote(repo['nameWithOwner'], safe='')}"
+        asset = f"{RAW_PROFILE}work-{index}"
+        dark = f"{asset}.svg{version}"
+        light = f"{asset}-light.svg{version}"
+        images.append(f"""  <a href="{escape(repo['url'])}"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="{dark}" /><source
+    media="(prefers-color-scheme: light)" srcset="{light}" /><img
+    width="412" src="{light}" alt="{alt}" /></picture></a>""")
+        if index % 2 == 0 and index < len(repositories):
+            images.append("  <br />")
+    if images:
+        images.append("</p>")
+    section = "\n".join([start, *images, end])
+    README.write_text(before + section + after, encoding="utf-8", newline="\n")
+
+
+def render(metrics, languages, repositories):
     for suffix, palette in THEMES.items():
         write_card("activity" + suffix, overview(metrics, palette))
         write_card("languages" + suffix, language_card(languages, palette))
-        for index, (slug, *info) in enumerate(PROJECTS):
-            count = stars[names.get(slug, slug)]
-            svg = project_card(*info, count, palette, index)
-            write_card(f"work-{slug}{suffix}", svg)
+        for index, repo in enumerate(repositories):
+            write_card(f"work-{index + 1}{suffix}", repository_card(repo, palette, index))
+    update_featured_section(repositories)
 
 
 if __name__ == "__main__":

@@ -28,7 +28,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/{activity,languages}{,-light}.svg profile/work-*.svg
+          git add README.md profile/{activity,languages}{,-light}.svg profile/work-*.svg
           git diff --cached --quiet && exit 0
-          git commit -m "chore: refresh public profile statistics and project stars"
+          git commit -m "chore: refresh public profile statistics and featured repositories"
           git push

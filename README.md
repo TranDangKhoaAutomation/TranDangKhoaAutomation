@@ -12,39 +12,39 @@ I study **Electrical Engineering & Automation** at UNETI. I design PCBs, write f
 
 <p align="center">
   <a href="https://github.com/TranDangKhoaAutomation?tab=overview"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="./profile/activity.svg" /><source
-    media="(prefers-color-scheme: light)" srcset="./profile/activity-light.svg" /><img
-    width="412" src="./profile/activity-light.svg" alt="GitHub statistics — stars, forks, all-time contributions, commits, pull requests, issues and public repositories" /></picture></a>
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/activity.svg?v=stats-motion" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/activity-light.svg?v=stats-motion" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/activity-light.svg?v=stats-motion" alt="GitHub statistics — stars, forks, all-time contributions, commits, pull requests, issues and public repositories" /></picture></a>
   <a href="https://github.com/TranDangKhoaAutomation?tab=repositories"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="./profile/languages.svg" /><source
-    media="(prefers-color-scheme: light)" srcset="./profile/languages-light.svg" /><img
-    width="412" src="./profile/languages-light.svg" alt="Languages by file size in my public, non-fork repositories" /></picture></a>
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/languages.svg?v=stats-motion" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/languages-light.svg?v=stats-motion" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/languages-light.svg?v=stats-motion" alt="Languages by file size in my public, non-fork repositories" /></picture></a>
 </p>
 
 ## Selected projects
 
-I worked on embedded control for **AGRISORT-AI**. Our team, UNETI 115, won [second prize at UNETI Student Startup Ideas 2025–2026](https://uneti.edu.vn/chung-ket-y-tuong-sang-tao-khoi-nghiep-sinh-vien-uneti-nam-hoc-2025-2026-but-pha-sang-tao-khoi-nguon-khat-vong/).
-
+<!-- featured-repositories:start -->
 <p align="center">
-  <a href="https://github.com/TranDangKhoaAutomation/Agrisort-AI"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-agrisort-ai.svg?v=project-motion" /><source
-    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-agrisort-ai-light.svg?v=project-motion" /><img
-    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-agrisort-ai-light.svg?v=project-motion" alt="AGRISORT-AI — Produce sorting with QR traceability" /></picture></a>
-  <a href="https://github.com/TranDangKhoaAutomation/Motor-Control-Deck"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-motor-control-deck.svg?v=project-motion" /><source
-    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-motor-control-deck-light.svg?v=project-motion" /><img
-    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-motor-control-deck-light.svg?v=project-motion" alt="Motor Control Deck — Test four STM32-controlled motors from Python" /></picture></a>
+  <a href="https://github.com/TranDangKhoaAutomation/Diem-Danh-Hoc-Sinh-RFID"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-1.svg?v=repo-TranDangKhoaAutomation%2FDiem-Danh-Hoc-Sinh-RFID" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-1-light.svg?v=repo-TranDangKhoaAutomation%2FDiem-Danh-Hoc-Sinh-RFID" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-1-light.svg?v=repo-TranDangKhoaAutomation%2FDiem-Danh-Hoc-Sinh-RFID" alt="Diem-Danh-Hoc-Sinh-RFID · Python · 0 stars" /></picture></a>
+  <a href="https://github.com/TranDangKhoaAutomation/Nas-For-Xiaomi-AC1200-Openwrt"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-2.svg?v=repo-TranDangKhoaAutomation%2FNas-For-Xiaomi-AC1200-Openwrt" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-2-light.svg?v=repo-TranDangKhoaAutomation%2FNas-For-Xiaomi-AC1200-Openwrt" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-2-light.svg?v=repo-TranDangKhoaAutomation%2FNas-For-Xiaomi-AC1200-Openwrt" alt="Nas-For-Xiaomi-AC1200-Openwrt · Python · 2 stars" /></picture></a>
   <br />
-  <a href="https://github.com/TranDangKhoaAutomation/Robot_DHTD18A2HN_2025"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-robot-dhtd18a2hn-2025.svg?v=project-motion" /><source
-    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-robot-dhtd18a2hn-2025-light.svg?v=project-motion" /><img
-    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-robot-dhtd18a2hn-2025-light.svg?v=project-motion" alt="Robot DHTD18A2HN — ESP32 robot with Bluetooth control and a servo arm" /></picture></a>
-  <a href="https://github.com/TranDangKhoaAutomation/Codex-Plugin-Bridge"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-codex-plugin-bridge.svg?v=project-motion" /><source
-    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-codex-plugin-bridge-light.svg?v=project-motion" /><img
-    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-codex-plugin-bridge-light.svg?v=project-motion" alt="Codex Plugin Bridge — Connect AI assistants to Windows engineering tools" /></picture></a>
+  <a href="https://github.com/TranDangKhoaAutomation/Ralo-Releases"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-3.svg?v=repo-TranDangKhoaAutomation%2FRalo-Releases" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-3-light.svg?v=repo-TranDangKhoaAutomation%2FRalo-Releases" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-3-light.svg?v=repo-TranDangKhoaAutomation%2FRalo-Releases" alt="Ralo-Releases · Bộ cài Windows và bản cập nhật của Ralo. Mã nguồn được lưu trong kho riêng tư. · 0 stars" /></picture></a>
+  <a href="https://github.com/TranDangKhoaAutomation/FaceAutoVN"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-4.svg?v=repo-TranDangKhoaAutomation%2FFaceAutoVN" /><source
+    media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-4-light.svg?v=repo-TranDangKhoaAutomation%2FFaceAutoVN" /><img
+    width="412" src="https://raw.githubusercontent.com/TranDangKhoaAutomation/TranDangKhoaAutomation/main/profile/work-4-light.svg?v=repo-TranDangKhoaAutomation%2FFaceAutoVN" alt="FaceAutoVN · FaceAutoVN – Automated Facebook Account, Image Processing &amp; ADB Control Creator · Python · 20 stars" /></picture></a>
 </p>
+<!-- featured-repositories:end -->
 
 `STM32` · `ESP32` · `C/C++` · `FreeRTOS` · `Python` · `Altium Designer` · `KiCad`
 
-<sub>Stats and project stars update daily via [GitHub Actions](https://github.com/TranDangKhoaAutomation/TranDangKhoaAutomation/actions/workflows/update-readme-cards.yml). Stats layout inspired by [jstrieb/github-stats](https://github.com/jstrieb/github-stats).</sub>
+<sub>Stats and featured repositories update daily via [GitHub Actions](https://github.com/TranDangKhoaAutomation/TranDangKhoaAutomation/actions/workflows/update-readme-cards.yml). Stats layout inspired by [jstrieb/github-stats](https://github.com/jstrieb/github-stats).</sub>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="167"
+     viewBox="-4 -4 448 167" role="img" aria-labelledby="title desc"
+     font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Nas-For-Xiaomi-AC1200-Openwrt</title>
+  <desc id="desc">Python · 2 stars</desc>
+  <style>
+    @keyframes enter {
+      from { transform: translateX(-82px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes reveal {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .row { animation: enter .85s cubic-bezier(.2,.7,.25,1) both; }
+      .bar { transform-origin: 25px 0; animation: reveal 1.2s ease-in-out both; }
+    }
+
+    @keyframes sweep {
+      0% { transform: translateX(-115px); }
+      72%, 100% { transform: translateX(390px); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .sweep { animation: sweep 4.2s linear infinite; }
+    }
+  </style>
+  <rect x=".5" y=".5" width="439" height="158" rx="12" fill="#f8fafc" stroke="#d5e0e8"/>
+  <defs>
+    <clipPath id="panel"><rect x="1" y="1" width="438" height="156" rx="11"/></clipPath>
+    <clipPath id="divider"><rect x="25" y="51" width="390" height="4" rx="2"/></clipPath>
+    <linearGradient id="track">
+      <stop stop-color="#0969da" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#0969da" stop-opacity=".20"/>
+    </linearGradient>
+    <linearGradient id="highlight">
+      <stop stop-color="#0969da" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#0969da"/>
+      <stop offset="1" stop-color="#0969da" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#divider)">
+    <rect x="25" y="51" width="390" height="4" fill="url(#track)"/>
+    <rect class="sweep" x="25" y="51" width="115" height="4" fill="url(#highlight)"
+          transform="translate(-115 0)" style="animation-delay:190ms"/>
+  </g>
+  <g clip-path="url(#panel)">
+    <g class="row" style="animation-delay:150ms"><text x="25" y="37" fill="#0969da" font-size="19" font-weight="600" text-anchor="start">Nas-For-Xiaomi-AC1200-Openwrt</text><text x="414" y="37" fill="#496378" font-size="15" font-weight="600" text-anchor="end">2 stars</text></g>
+    <g class="row" style="animation-delay:450ms"><text x="25" y="136" fill="#112b3c" font-size="15" font-weight="600" text-anchor="start">Python</text></g>
+  </g>
+</svg>
