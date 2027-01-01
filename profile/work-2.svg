@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="136"
      viewBox="-4 -4 448 136" role="img" aria-labelledby="title desc"
      font-family="Segoe UI, Arial, sans-serif">
-  <title id="title">Nas-For-Xiaomi-AC1200-Openwrt</title>
-  <desc id="desc">MyNas — NAS trên Xiaomi/OpenWrt · Python · 2 stars · 0 forks</desc>
+  <title id="title">Diem-Danh-Hoc-Sinh-RFID</title>
+  <desc id="desc">Dự án gồm ESP32-S3 + RC522 RFID + OLED + microSD + MAX98357A và một tool Windows để setup ban đầu. · Python · 0 stars · 0 forks</desc>
   <style>
     @keyframes enter {
       from { transform: translateX(-82px); opacity: 0; }
@@ -34,8 +34,8 @@
     <clipPath id="panel"><rect x="1" y="1" width="438" height="125" rx="4"/></clipPath>
   </defs>
   <g clip-path="url(#panel)">
-    <g class="row" style="animation-delay:150ms"><g class="repo-icon" style="animation-delay:240ms"><path d="M3 16V4Q3 2 5 2H16V18H5a2 2 0 0 1 0-4h11 M7 5v5" transform="translate(27 20)" fill="none" stroke="#ff759d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="53" y="36" fill="#b69bff" font-size="20" font-weight="600" text-anchor="start">Nas-For-Xiaomi-AC1200-Openwrt</text></g>
-    <g class="row" style="animation-delay:300ms"><path d="m36 53-7 11h4l-1 6 7-10h-4z" fill="#ff9a57"/><text x="49" y="67" fill="#c9d1d9" font-size="15" font-weight="400" text-anchor="start">MyNas — NAS trên Xiaomi/OpenWrt</text></g>
-    <g class="row" style="animation-delay:450ms"><circle cx="32" cy="105" r="6" fill="#3572a5" stroke="#8b949e" stroke-opacity=".24"/><text x="47" y="110" fill="#c9d1d9" font-size="14" font-weight="400" text-anchor="start">Python</text><path d="M10 1 12.7 6.8 19 7.6 14.4 12 15.6 18 10 15 4.4 18 5.6 12 1 7.6 7.3 6.8Z" transform="translate(110 95)" fill="none" stroke="#ff759d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="135" y="110" fill="#c9d1d9" font-size="14" font-weight="400" text-anchor="start">2</text><path d="M5 6V8Q5 10 7 10H13Q15 10 15 8V6 M10 10V14 M3 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M13 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M8 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0" transform="translate(157 95)" fill="none" stroke="#ff759d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="182" y="110" fill="#c9d1d9" font-size="14" font-weight="400" text-anchor="start">0</text></g>
+    <g class="row" style="animation-delay:150ms"><g class="repo-icon" style="animation-delay:240ms"><path d="M3 16V4Q3 2 5 2H16V18H5a2 2 0 0 1 0-4h11 M7 5v5" transform="translate(27 20)" fill="none" stroke="#ff759d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="53" y="36" fill="#b69bff" font-size="20" font-weight="600" text-anchor="start">Diem-Danh-Hoc-Sinh-RFID</text></g>
+    <g class="row" style="animation-delay:300ms"><path d="m36 53-7 11h4l-1 6 7-10h-4z" fill="#ff9a57"/><text x="49" y="67" fill="#c9d1d9" font-size="15" font-weight="400" text-anchor="start">Dự án gồm ESP32-S3 + RC522 RFID + OLED +</text><text x="49" y="85" fill="#c9d1d9" font-size="15" font-weight="400" text-anchor="start">microSD + MAX98357A và một tool Windows để…</text></g>
+    <g class="row" style="animation-delay:450ms"><circle cx="32" cy="105" r="6" fill="#3572a5" stroke="#8b949e" stroke-opacity=".24"/><text x="47" y="110" fill="#c9d1d9" font-size="14" font-weight="400" text-anchor="start">Python</text><path d="M10 1 12.7 6.8 19 7.6 14.4 12 15.6 18 10 15 4.4 18 5.6 12 1 7.6 7.3 6.8Z" transform="translate(110 95)" fill="none" stroke="#ff759d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="135" y="110" fill="#c9d1d9" font-size="14" font-weight="400" text-anchor="start">0</text><path d="M5 6V8Q5 10 7 10H13Q15 10 15 8V6 M10 10V14 M3 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M13 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M8 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0" transform="translate(157 95)" fill="none" stroke="#ff759d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="182" y="110" fill="#c9d1d9" font-size="14" font-weight="400" text-anchor="start">0</text></g>
   </g>
 </svg>

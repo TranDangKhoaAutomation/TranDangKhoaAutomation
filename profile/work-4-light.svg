@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="448" height="136"
      viewBox="-4 -4 448 136" role="img" aria-labelledby="title desc"
      font-family="Segoe UI, Arial, sans-serif">
-  <title id="title">FaceAutoVN</title>
-  <desc id="desc">FaceAutoVN – Automated Facebook Account, Image Processing &amp; ADB Control Creator · Python · 20 stars · 7 forks</desc>
+  <title id="title">Ralo-Releases</title>
+  <desc id="desc">Bộ cài Windows và bản cập nhật của Ralo. Mã nguồn được lưu trong kho riêng tư. · 0 stars · 0 forks</desc>
   <style>
     @keyframes enter {
       from { transform: translateX(-82px); opacity: 0; }
@@ -34,8 +34,8 @@
     <clipPath id="panel"><rect x="1" y="1" width="438" height="125" rx="4"/></clipPath>
   </defs>
   <g clip-path="url(#panel)">
-    <g class="row" style="animation-delay:450ms"><g class="repo-icon" style="animation-delay:720ms"><path d="M3 16V4Q3 2 5 2H16V18H5a2 2 0 0 1 0-4h11 M7 5v5" transform="translate(27 20)" fill="none" stroke="#e92d60" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="53" y="36" fill="#6f43e9" font-size="20" font-weight="600" text-anchor="start">FaceAutoVN</text></g>
-    <g class="row" style="animation-delay:600ms"><path d="m36 53-7 11h4l-1 6 7-10h-4z" fill="#d45a17"/><text x="49" y="67" fill="#24292f" font-size="15" font-weight="400" text-anchor="start">FaceAutoVN – Automated Facebook Account, Image</text><text x="49" y="85" fill="#24292f" font-size="15" font-weight="400" text-anchor="start">Processing &amp; ADB Control Creator</text></g>
-    <g class="row" style="animation-delay:750ms"><circle cx="32" cy="105" r="6" fill="#3572a5" stroke="#57606a" stroke-opacity=".24"/><text x="47" y="110" fill="#24292f" font-size="14" font-weight="400" text-anchor="start">Python</text><path d="M10 1 12.7 6.8 19 7.6 14.4 12 15.6 18 10 15 4.4 18 5.6 12 1 7.6 7.3 6.8Z" transform="translate(110 95)" fill="none" stroke="#e92d60" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="135" y="110" fill="#24292f" font-size="14" font-weight="400" text-anchor="start">20</text><path d="M5 6V8Q5 10 7 10H13Q15 10 15 8V6 M10 10V14 M3 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M13 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M8 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0" transform="translate(165 95)" fill="none" stroke="#e92d60" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="190" y="110" fill="#24292f" font-size="14" font-weight="400" text-anchor="start">7</text></g>
+    <g class="row" style="animation-delay:450ms"><g class="repo-icon" style="animation-delay:720ms"><path d="M3 16V4Q3 2 5 2H16V18H5a2 2 0 0 1 0-4h11 M7 5v5" transform="translate(27 20)" fill="none" stroke="#e92d60" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="53" y="36" fill="#6f43e9" font-size="20" font-weight="600" text-anchor="start">Ralo-Releases</text></g>
+    <g class="row" style="animation-delay:600ms"><path d="m36 53-7 11h4l-1 6 7-10h-4z" fill="#d45a17"/><text x="49" y="67" fill="#24292f" font-size="15" font-weight="400" text-anchor="start">Bộ cài Windows và bản cập nhật của Ralo. Mã</text><text x="49" y="85" fill="#24292f" font-size="15" font-weight="400" text-anchor="start">nguồn được lưu trong kho riêng tư.</text></g>
+    <g class="row" style="animation-delay:750ms"><path d="M10 1 12.7 6.8 19 7.6 14.4 12 15.6 18 10 15 4.4 18 5.6 12 1 7.6 7.3 6.8Z" transform="translate(25 95)" fill="none" stroke="#e92d60" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="50" y="110" fill="#24292f" font-size="14" font-weight="400" text-anchor="start">0</text><path d="M5 6V8Q5 10 7 10H13Q15 10 15 8V6 M10 10V14 M3 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M13 4a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M8 16a2 2 0 1 0 4 0a2 2 0 1 0-4 0" transform="translate(72 95)" fill="none" stroke="#e92d60" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="97" y="110" fill="#24292f" font-size="14" font-weight="400" text-anchor="start">0</text></g>
   </g>
 </svg>
